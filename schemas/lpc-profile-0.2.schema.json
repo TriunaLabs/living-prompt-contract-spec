@@ -1,0 +1,96 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://triunalabs.com/schemas/lpc-profile-0.2.schema.json",
+  "title": "Living Prompt Contract 0.2 Profile Definition",
+  "description": "A versioned profile definition that composes with LPC Core. A profile adds field families, signals, and interview guidance; it MUST NOT weaken Core authority, revision, unknown, evidence, durability, or checkpoint rules. Composition rules: one primary profile, zero or more extensions, duplicate field families merged by stable identifier.",
+  "type": "object",
+  "additionalProperties": true,
+  "required": ["profile_id", "name", "version", "inherits", "field_families"],
+  "properties": {
+    "profile_id": {
+      "type": "string",
+      "pattern": "^lpc/[a-z][a-z0-9-]*@\\d+\\.\\d+$",
+      "description": "Stable versioned identifier, e.g. lpc/application-build@0.2."
+    },
+    "name": {"type": "string", "minLength": 1},
+    "version": {"type": "string", "pattern": "^\\d+\\.\\d+$"},
+    "inherits": {"const": "lpc-core@0.2"},
+    "description": {"type": ["string", "null"]},
+    "field_families": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "name"],
+        "properties": {
+          "id": {"type": "string", "minLength": 1, "description": "Stable identifier used for merge-by-ID during profile composition."},
+          "name": {"type": "string", "minLength": 1},
+          "description": {"type": ["string", "null"]},
+          "fields": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["id", "prompt"],
+              "properties": {
+                "id": {"type": "string", "minLength": 1},
+                "prompt": {"type": "string", "minLength": 1, "description": "Interview question or field description shown to the user."},
+                "blocking": {"type": "boolean", "default": false},
+                "impact": {"type": ["string", "null"], "description": "Why the field matters; shown when the consequence is not obvious."},
+                "source": {
+                  "type": ["object", "null"],
+                  "description": "Provenance of the question: the published standard or checklist it derives from.",
+                  "required": ["reference"],
+                  "properties": {
+                    "reference": {"type": "string", "minLength": 1},
+                    "section": {"type": ["string", "null"]},
+                    "url": {"type": ["string", "null"]}
+                  }
+                },
+                "input": {"$ref": "#/$defs/questionInput"}
+              }
+            }
+          }
+        }
+      }
+    },
+    "signals": {
+      "type": "object",
+      "description": "Transparent classifier inputs for deterministic recommendation.",
+      "additionalProperties": false,
+      "properties": {
+        "exact_phrases": {"type": "array", "items": {"type": "string", "minLength": 1}},
+        "strong_keywords": {"type": "array", "items": {"type": "string", "minLength": 1}},
+        "related_keywords": {"type": "array", "items": {"type": "string", "minLength": 1}},
+        "conflicting_signals": {"type": "array", "items": {"type": "string", "minLength": 1}}
+      }
+    },
+    "compatible_extensions": {
+      "type": "array",
+      "items": {"type": "string", "pattern": "^lpc/[a-z][a-z0-9-]*@\\d+\\.\\d+$"},
+      "description": "Profiles that may compose with this one as extensions. Absent means all profiles are compatible."
+    }
+  },
+  "$defs": {
+    "questionInput": {
+      "type": ["object", "null"],
+      "description": "How a builder collects the answer. Answers always compile to plain text in the contract, so hosts need no knowledge of the input control.",
+      "required": ["type"],
+      "properties": {
+        "type": {"enum": ["text", "choice", "multichoice"]},
+        "options": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["value"],
+            "properties": {
+              "value": {"type": "string", "minLength": 1},
+              "label": {"type": ["string", "null"]},
+              "hint": {"type": ["string", "null"]}
+            }
+          }
+        },
+        "allow_other": {"type": "boolean", "default": false}
+      }
+    }
+  }
+}

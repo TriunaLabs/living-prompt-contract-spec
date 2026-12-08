@@ -1,0 +1,1422 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://triunalabs.com/schemas/lpc-core-0.5.schema.json",
+  "title": "LPC 0.5 Core Contract (draft)",
+  "description": "DRAFT frozen 2026-10-02. Normative structure for an LPC 0.5 portable canonical contract instance (*.lpc.json). 0.5 theme: provenance of claims. Five changes from 0.4, all listed in CHANGELOG.md: (1) history replaces actor with proposed_by, accepted_by and applied_by, and gains trigger, which is BREAKING; (2) faults[] at the top level with $defs fault, remediation and cause; (3) corrections[].pushback; (4) artifacts[].persistence; (5) continuation.in_flight and continuation.checkpoint_policy. Derived from the reference validator (validate_lpc.py), which enforces all five semantically.",
+  "type": "object",
+  "additionalProperties": true,
+  "required": [
+    "lpc_version",
+    "contract_id",
+    "revision",
+    "status",
+    "title",
+    "original_request",
+    "profile",
+    "authority",
+    "objective",
+    "project_state",
+    "constraints",
+    "requirements",
+    "work_items",
+    "unknowns",
+    "findings",
+    "decisions",
+    "corrections",
+    "tasks",
+    "evidence",
+    "artifacts",
+    "acceptance_criteria",
+    "continuation",
+    "history"
+  ],
+  "properties": {
+    "lpc_version": {
+      "const": "0.5"
+    },
+    "contract_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "revision": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "status": {
+      "enum": [
+        "draft",
+        "active",
+        "paused",
+        "checkpointed",
+        "completed",
+        "superseded"
+      ]
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "original_request": {
+      "type": "string",
+      "minLength": 1
+    },
+    "profile": {
+      "type": "object",
+      "required": [
+        "primary",
+        "extensions"
+      ],
+      "properties": {
+        "primary": {
+          "$ref": "#/$defs/profileName"
+        },
+        "extensions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/profileName"
+          }
+        }
+      }
+    },
+    "authority": {
+      "type": "object",
+      "required": [
+        "owner",
+        "approval_required_for"
+      ],
+      "properties": {
+        "owner": {
+          "type": "string",
+          "minLength": 1
+        },
+        "model_may_propose": {
+          "type": "boolean"
+        },
+        "approval_required_for": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "auto_approve": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/autoApprove"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "objective": {
+      "type": "object",
+      "required": [
+        "statement",
+        "deliverables",
+        "success_criteria"
+      ],
+      "properties": {
+        "statement": {
+          "type": "string"
+        },
+        "deliverables": {
+          "type": "array"
+        },
+        "success_criteria": {
+          "type": "array"
+        }
+      }
+    },
+    "project_state": {
+      "type": "object",
+      "required": [
+        "phase",
+        "readiness",
+        "outcome_status",
+        "summary"
+      ],
+      "properties": {
+        "phase": {
+          "type": "string",
+          "minLength": 1
+        },
+        "readiness": {
+          "enum": [
+            "not-evaluated",
+            "blocked",
+            "ready",
+            "not-applicable"
+          ]
+        },
+        "outcome_status": {
+          "enum": [
+            "unmeasured",
+            "measuring",
+            "on-track",
+            "at-risk",
+            "achieved",
+            "not-applicable"
+          ]
+        },
+        "summary": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "runtime": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "description": "Active conformance level and detected host capabilities. Claiming LPC-E or above requires all four capabilities true; LPC-M and LPC-X additionally require managed-runtime guarantees the portable validator cannot verify.",
+      "properties": {
+        "conformance_level": {
+          "enum": [
+            "LPC-P",
+            "LPC-E",
+            "LPC-M",
+            "LPC-X",
+            null
+          ]
+        },
+        "capabilities": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "properties": {
+            "code_execution": {
+              "type": [
+                "boolean",
+                "null"
+              ]
+            },
+            "file_persistence": {
+              "type": [
+                "boolean",
+                "null"
+              ]
+            },
+            "validator_available": {
+              "type": [
+                "boolean",
+                "null"
+              ]
+            },
+            "canonical_write_authority": {
+              "type": [
+                "boolean",
+                "null"
+              ]
+            }
+          }
+        },
+        "notes": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "conformance_level": {
+                "enum": [
+                  "LPC-E",
+                  "LPC-M",
+                  "LPC-X"
+                ]
+              }
+            },
+            "required": [
+              "conformance_level"
+            ]
+          },
+          "then": {
+            "required": [
+              "capabilities"
+            ],
+            "properties": {
+              "capabilities": {
+                "type": "object",
+                "required": [
+                  "code_execution",
+                  "file_persistence",
+                  "validator_available",
+                  "canonical_write_authority"
+                ],
+                "properties": {
+                  "code_execution": {
+                    "const": true
+                  },
+                  "file_persistence": {
+                    "const": true
+                  },
+                  "validator_available": {
+                    "const": true
+                  },
+                  "canonical_write_authority": {
+                    "const": true
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "constraints": {
+      "type": "array"
+    },
+    "requirements": {
+      "type": "array",
+      "description": "First-class requirements ledger: promoted from interview answers and findings, with stable ids so tasks, artifacts, and tests can trace to them.",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "text",
+          "status"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "locked": {
+            "type": "boolean"
+          },
+          "text": {
+            "type": "string",
+            "minLength": 1
+          },
+          "status": {
+            "enum": [
+              "proposed",
+              "accepted",
+              "superseded",
+              "rejected"
+            ]
+          },
+          "source_locator": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The answer, finding, or turn this requirement was promoted from."
+          },
+          "scope_effect": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "expansion",
+              "correction",
+              "clarification",
+              "authority",
+              null
+            ],
+            "description": "What accepting this does to the agreed boundary. expansion makes the work larger; correction restores meaning the contract already had; clarification makes an existing expectation explicit without moving the boundary; authority changes who may approve what. Null means nobody has assessed it yet."
+          },
+          "clarification": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The open question that stops this requirement being evaluated as written. Non-null means it has been returned for clarification; the text says what is missing, which is more use than a bare state."
+          }
+        }
+      }
+    },
+    "work_items": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/workItem"
+      },
+      "description": "Flat, deliberately: nesting invites the tree becoming the work, and depth cannot be removed once contracts carry it."
+    },
+    "assumptions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "text",
+          "status"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "locked": {
+            "type": "boolean",
+            "description": "When true, any change to this record requires an explicit human-in-the-loop override; ordinary accepted patches may only fill empty values elsewhere."
+          },
+          "text": {
+            "type": "string",
+            "minLength": 1
+          },
+          "status": {
+            "enum": [
+              "unverified",
+              "accepted",
+              "rejected",
+              "superseded"
+            ]
+          }
+        }
+      }
+    },
+    "unknowns": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "question",
+          "impact",
+          "priority",
+          "status"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "locked": {
+            "type": "boolean",
+            "description": "When true, any change to this record requires an explicit human-in-the-loop override; ordinary accepted patches may only fill empty values elsewhere."
+          },
+          "question": {
+            "type": "string",
+            "minLength": 1
+          },
+          "impact": {
+            "type": "string",
+            "minLength": 1
+          },
+          "priority": {
+            "enum": [
+              "high",
+              "medium",
+              "low"
+            ]
+          },
+          "status": {
+            "enum": [
+              "open",
+              "answered",
+              "deferred",
+              "not-applicable"
+            ]
+          },
+          "blocks": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "description": "Task ids that cannot proceed until this question is answered. An unanswered question with no recorded blocks is invisible to planning, however important it is."
+          }
+        }
+      }
+    },
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "status",
+          "confidence",
+          "evidence_refs"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "locked": {
+            "type": "boolean",
+            "description": "When true, any change to this record requires an explicit human-in-the-loop override; ordinary accepted patches may only fill empty values elsewhere."
+          },
+          "text": {
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "candidate",
+              "accepted",
+              "rejected",
+              "superseded"
+            ]
+          },
+          "confidence": {
+            "enum": [
+              "low",
+              "medium",
+              "high",
+              "unknown"
+            ]
+          },
+          "evidence_refs": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "work_item": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Work item this record belongs to, or null when ungrouped. Nullable because decomposition follows discovery: a contract in interview has no work items yet, and forcing membership would make people invent containers."
+          },
+          "satisfies": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "description": "acceptance_criteria this finding satisfies once accepted. Widened from artifacts so an investigation item need not invent a deliverable to be completable."
+          }
+        }
+      }
+    },
+    "decisions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "text",
+          "status"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "locked": {
+            "type": "boolean",
+            "description": "When true, any change to this record requires an explicit human-in-the-loop override; ordinary accepted patches may only fill empty values elsewhere."
+          },
+          "text": {
+            "type": "string",
+            "minLength": 1
+          },
+          "rationale": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "decided_by": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "status": {
+            "enum": [
+              "proposed",
+              "accepted",
+              "superseded",
+              "rejected"
+            ]
+          }
+        }
+      }
+    },
+    "corrections": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "mistake",
+          "correction",
+          "status"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "locked": {
+            "type": "boolean",
+            "description": "When true, any change to this record requires an explicit human-in-the-loop override; ordinary accepted patches may only fill empty values elsewhere."
+          },
+          "mistake": {
+            "type": "string",
+            "minLength": 1
+          },
+          "correction": {
+            "type": "string",
+            "minLength": 1
+          },
+          "impact": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "detected_by": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "status": {
+            "enum": [
+              "proposed",
+              "accepted",
+              "superseded",
+              "rejected"
+            ]
+          },
+          "pushback": {
+            "$ref": "#/$defs/pushback"
+          }
+        },
+        "description": "An error in the recorded state and its fix. Preference-steering, where the human redirected work that was not wrong, MUST NOT be recorded here: it corrupts the error corpus an organisation will use to judge reliability."
+      }
+    },
+    "tasks": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/task"
+      }
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "locked": {
+            "type": "boolean",
+            "description": "When true, any change to this record requires an explicit human-in-the-loop override; ordinary accepted patches may only fill empty values elsewhere."
+          }
+        }
+      }
+    },
+    "artifacts": {
+      "type": "array",
+      "items": {
+        "$ref": "https://triunalabs.com/schemas/lpc-artifact-0.4.schema.json",
+        "type": "object",
+        "properties": {
+          "persistence": {
+            "$ref": "#/$defs/persistence"
+          }
+        }
+      }
+    },
+    "acceptance_criteria": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "text",
+          "status"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "text": {
+            "type": "string",
+            "minLength": 1
+          },
+          "status": {
+            "enum": [
+              "proposed",
+              "accepted",
+              "superseded",
+              "rejected"
+            ]
+          },
+          "locked": {
+            "type": "boolean"
+          }
+        }
+      },
+      "description": "First-class records. done_when points at these and the roll-up counts them, so they carry status like every other governed record."
+    },
+    "continuation": {
+      "type": "object",
+      "required": [
+        "next_actions"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "next_actions": {
+          "type": "array"
+        },
+        "in_flight": {
+          "type": "array",
+          "description": "Work that was underway when the checkpoint was taken. next_actions survives summarisation because it is narratively salient; the STATE of the current action does not.",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "text",
+              "state"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "text": {
+                "type": "string",
+                "minLength": 1
+              },
+              "state": {
+                "enum": [
+                  "started",
+                  "blocked",
+                  "awaiting-user",
+                  "partially-verified"
+                ]
+              },
+              "locator": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "resumption_note": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "Written for a reader with no memory of the session. 'Continue the audit' is worthless; state what was established and what remains open."
+              }
+            }
+          }
+        },
+        "checkpoint_policy": {
+          "type": "object",
+          "additionalProperties": false,
+          "description": "Declared intent. The contract is data and cannot fire its own trigger; enforcement is a harness concern. Declaring it anyway makes the omission auditable.",
+          "properties": {
+            "on": {
+              "type": "array",
+              "items": {
+                "enum": [
+                  "pre-compaction",
+                  "post-compaction",
+                  "session-end",
+                  "scheduled",
+                  "drift-detected"
+                ]
+              }
+            },
+            "context_threshold": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1,
+              "description": "Fraction of context at which to checkpoint. 0.90 is too late: the checkpoint costs the tokens it needs to exist. 0.80-0.85 leaves working room."
+            },
+            "block_on_stale": {
+              "type": "boolean"
+            }
+          }
+        }
+      },
+      "description": "blocked_by is removed in 0.3. It was a bare string array with no id, no status and nothing able to reference it. Blockage is a task with status 'blocked'."
+    },
+    "drift": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "aligned",
+            "needs-contract-patch",
+            "blocked",
+            "out-of-scope",
+            "not-evaluated"
+          ]
+        }
+      }
+    },
+    "history": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "revision",
+          "proposed_by",
+          "accepted_by",
+          "summary"
+        ],
+        "not": {
+          "required": [
+            "actor"
+          ]
+        },
+        "properties": {
+          "revision": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "timestamp": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "proposed_by": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Who authored the change: the user, or the model or tool that drafted it. A model-drafted revision names the model, even before anyone accepts it. Split from 0.4's single actor field, which let a model-authored draft record itself as the user."
+          },
+          "accepted_by": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Who authorized the change becoming canonical: the user, or an authorized harness acting under recorded policy. Null means the revision is recorded but not yet accepted; a canonical revision should not stay null. Never the model that proposed it, unless the contract's authority block explicitly grants that."
+          },
+          "applied_by": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The mechanism that wrote the revision: a tool name and version (for example apply_lpc_patch.py), a companion, or 'manual'. Stamped by the mechanism itself, never supplied by the proposing model. Null when unknown, which is itself informative."
+          },
+          "summary": {
+            "type": "string",
+            "minLength": 1
+          },
+          "base_integrity": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "pattern": "^sha256:[0-9a-f]{64}$",
+            "description": "sha256 hash of the parent revision's canonical file bytes, recorded by the patch tool to form a verifiable chain."
+          },
+          "locked_override": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "type": "string"
+            },
+            "description": "Paths of locked records modified in this revision under an explicit human override. Absent for ordinary revisions."
+          },
+          "trigger": {
+            "enum": [
+              "manual",
+              "session-start",
+              "pre-compaction",
+              "post-compaction",
+              "session-end",
+              "scheduled",
+              "drift-detected"
+            ],
+            "description": "Why this revision happened. Absent means unknown, which is honest about pre-0.5 records. A contract declaring a checkpoint_policy with no history record carrying the matching trigger is declaring something it does not do."
+          }
+        }
+      }
+    },
+    "faults": {
+      "type": "array",
+      "description": "Process faults observed while the work happened. A SIDECAR: not in the required set, because a contract with no faults recorded is not thereby invalid - it may simply have had none, or not been watching. What must not happen is a fault being silently absorbed into a correction, which loses the remediation.",
+      "items": {
+        "$ref": "#/$defs/fault"
+      }
+    }
+  },
+  "$defs": {
+    "profileName": {
+      "enum": [
+        "application",
+        "article",
+        "research",
+        "visual",
+        "general"
+      ]
+    },
+    "task": {
+      "type": "object",
+      "required": [
+        "id",
+        "text",
+        "scope",
+        "kind",
+        "status",
+        "measure",
+        "result",
+        "verified_by",
+        "artifact_refs",
+        "evidence_refs"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "locked": {
+          "type": "boolean",
+          "description": "When true, any change to this record requires an explicit human-in-the-loop override; ordinary accepted patches may only fill empty values elsewhere."
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1
+        },
+        "scope": {
+          "enum": [
+            "session",
+            "project",
+            "outcome"
+          ],
+          "description": "How far a completion claim reaches. 'phase' is gone: it was a grouping notion, and grouping is what work_item now does properly."
+        },
+        "kind": {
+          "enum": [
+            "research",
+            "planning",
+            "deliverable",
+            "execution",
+            "validation",
+            "measurement"
+          ]
+        },
+        "status": {
+          "enum": [
+            "planned",
+            "active",
+            "blocked",
+            "completed",
+            "cancelled"
+          ]
+        },
+        "measure": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "result": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "verified_by": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "artifact_refs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "evidence_refs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "work_item": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Work item this record belongs to, or null when ungrouped. Nullable because decomposition follows discovery: a contract in interview has no work items yet, and forcing membership would make people invent containers."
+        },
+        "blocked_by": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "description": "Task ids that must finish first. Turns a narrative dependency into an edge, so 'what can happen next' is computed rather than read. Cycles are rejected: a set of tasks that block each other can never start."
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "completed"
+              }
+            },
+            "required": [
+              "status"
+            ]
+          },
+          "then": {
+            "properties": {
+              "measure": {
+                "type": "string",
+                "minLength": 1
+              },
+              "result": {
+                "type": "string",
+                "minLength": 1
+              },
+              "verified_by": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "completed"
+              },
+              "kind": {
+                "const": "deliverable"
+              }
+            },
+            "required": [
+              "status",
+              "kind"
+            ]
+          },
+          "then": {
+            "properties": {
+              "artifact_refs": {
+                "type": "array",
+                "minItems": 1
+              }
+            }
+          }
+        }
+      ]
+    },
+    "workItem": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "title",
+        "status",
+        "done_when"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "status": {
+          "enum": [
+            "planned",
+            "active",
+            "blocked",
+            "closed",
+            "cancelled"
+          ],
+          "description": "How the item is being worked. It is never a completion claim: whether the item is DONE is answered by done_when and the accepted records satisfying it, never by this field."
+        },
+        "done_when": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "description": "acceptance_criteria ids. Free text is not accepted: only ids are checkable, and only ids support a verified completion measure. An empty list is legal and means no completion condition has been declared: reported as such, never as 0 or 100 percent."
+        },
+        "locked": {
+          "type": "boolean"
+        }
+      }
+    },
+    "autoApprove": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "mode"
+      ],
+      "description": "Standing permission to accept qualifying patches without asking each time. It lives in the contract, not in a setting, because a policy that is not itself governed is a configuration file being used as an alibi for silent change: changing it takes an accepted patch like anything else. A local installation may narrow this policy and may never widen it. Every auto-approval still writes a receipt and a history entry naming the rules that permitted it.",
+      "properties": {
+        "mode": {
+          "enum": [
+            "off",
+            "dry-run",
+            "live"
+          ],
+          "description": "dry-run reports what would have been approved and approves nothing. A new policy starts there: thresholds cannot be chosen honestly in the abstract, only by watching them be right."
+        },
+        "scope_effects": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "expansion",
+              "correction",
+              "clarification",
+              "authority"
+            ]
+          },
+          "description": "Requirement scope effects this policy will accept. 'authority' is refused whatever appears here."
+        },
+        "collections": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "description": "Top-level collections this policy may touch. Anything outside the list escalates."
+        },
+        "require_source_locator": {
+          "type": "boolean",
+          "description": "When true, a record without recorded provenance never qualifies."
+        },
+        "max_operations": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Patches larger than this escalate regardless of content: size is itself a reason to look."
+        },
+        "notes": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "cause": {
+      "description": "Shared root cause axis. Used by corrections[].pushback.cause, faults[].cause and indeterminate reason mappings so a correction, a process fault and a blocked validation that share a root cause become one countable pattern. Deliberately coarse: thirteen values, each with a distinguishing test in section 8.2 of the LPC 0.5 Specification. Where more than one applies, classify by the cause whose remediation would have prevented the event; a value is only admissible on this axis if that remediation is structural (build, order, bound, consult, compare, obtain an oracle) rather than a quality of reasoning. record-not-consulted, representation-mismatch, proxy-verification and correction-not-retained were added from a review of past sessions; the nine before them were derived from fault classes in live use.",
+      "enum": [
+        "stale-state",
+        "missing-input",
+        "unverified-assumption",
+        "silent-failure",
+        "environment-limit",
+        "ordering",
+        "scope-error",
+        "encoding-layer",
+        "unbounded-cost",
+        "record-not-consulted",
+        "representation-mismatch",
+        "proxy-verification",
+        "correction-not-retained"
+      ]
+    },
+    "pushback": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "The disagreement loop behind a correction. corrections[] records that the state was wrong; this records what happened when the human and the model disagreed, how long it took, and who prevailed.",
+      "required": [
+        "claim_type",
+        "cause",
+        "assertions_before_correction",
+        "prevailing_party"
+      ],
+      "properties": {
+        "claim_type": {
+          "enum": [
+            "fact",
+            "framing",
+            "scope",
+            "judgement",
+            "tone",
+            "preference"
+          ],
+          "description": "What kind of assertion was wrong. Carries no causal meaning."
+        },
+        "cause": {
+          "$ref": "#/$defs/cause"
+        },
+        "assertions_before_correction": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "How many times the position was asserted before the correction was accepted. 0 = accepted first time it was offered. Should be counted from the transcript rather than self-reported; the model is an interested party."
+        },
+        "resisted": {
+          "type": "boolean"
+        },
+        "turns_to_resolution": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "prevailing_party": {
+          "enum": [
+            "user",
+            "model",
+            "neither",
+            "unresolved"
+          ],
+          "description": "Who turned out to be right. 'model' must be expressible or a model correctly holding its ground scores as stubborn, and capitulation to confident contradiction becomes invisible."
+        },
+        "detectable_by_model": {
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "description": "Could the model have caught this with the information it had? Separates recoverable error from structural blindness. A value contradicting its cause (unverified-assumption and scope-error are generally detectable; stale-state and environment-limit generally are not) should be flagged for review."
+        },
+        "cost_before_correction": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "note": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "persistence": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Whether this artifact will still exist next session. Models build tools and abandon them; the cost is not that the tool is rebuilt but that its defects are rebuilt with it.",
+      "required": [
+        "class"
+      ],
+      "properties": {
+        "class": {
+          "enum": [
+            "durable",
+            "ephemeral"
+          ],
+          "description": "ephemeral = lives in a temp or session-scoped location and will not survive the session."
+        },
+        "promoted_to": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Where it went when promoted. Records promotion as a fact rather than an intent."
+        },
+        "recreation_cost": {
+          "enum": [
+            "trivial",
+            "moderate",
+            "expensive"
+          ]
+        },
+        "rebuilt_count": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "A tool built once is scaffolding. A tool built three times is a missing repository entry, and the count is the argument."
+        },
+        "rationale": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "remediation": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "The durable change that prevents the fault CLASS, not the instance. A fault is a war story; its remediation is the part that compounds. Governed: it carries a status because accepting a rule is a decision.",
+      "required": [
+        "kind",
+        "statement",
+        "status"
+      ],
+      "properties": {
+        "kind": {
+          "enum": [
+            "workflow",
+            "code",
+            "memory",
+            "permission",
+            "judgement",
+            "environment"
+          ],
+          "description": "What kind of fix. Orthogonal to cause: an encoding-layer fault may be remediated by workflow (never send this through a shell) or by code (encode before writing)."
+        },
+        "statement": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Written as a rule that applies next time, not as a description of what happened."
+        },
+        "status": {
+          "enum": [
+            "proposed",
+            "accepted",
+            "superseded",
+            "rejected"
+          ]
+        },
+        "verified": {
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "description": "NOT the same as status accepted. Accepted means someone agreed with the rule; verified means the class has not recurred across the window in verified_window. Nothing may report a remediation as effective on the strength of it having been written."
+        },
+        "verified_window": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "The span over which non-recurrence was observed, e.g. '12 sessions' or '2026-08-27..2026-09-03'. Required in spirit whenever verified is true: a verification without a window is a claim without a measurement."
+        },
+        "applies_to": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "description": "Optional scope: tools, surfaces or projects the rule governs. Empty means everywhere."
+        }
+      }
+    },
+    "fault": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "A process failure: not that the state was wrong, but that the way the work happened was wrong. corrections[] fixes a value; faults[] fixes a habit. One entry per root cause - repeats bump occurrences rather than adding rows.",
+      "required": [
+        "id",
+        "class",
+        "cause",
+        "attempted",
+        "observed",
+        "detected_by",
+        "occurrences",
+        "remediation"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "locked": {
+          "type": "boolean"
+        },
+        "class": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Human-readable root-cause name, open and namespaceable for org packs (ACME-QUEUE-DRAIN). Deliberately a string rather than an enum: the readable name is what makes the log usable, and cause carries the machine axis."
+        },
+        "cause": {
+          "$ref": "#/$defs/cause"
+        },
+        "signature": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Dedup key over (class, surface, root cause). Two sessions logging the same fault must collapse to one row with occurrences 2."
+        },
+        "occurrences": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "first_seen": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "last_seen": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "sessions": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "surface": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "additionalProperties": true,
+          "description": "Where it happened: tool, target, subsystem."
+        },
+        "attempted": {
+          "type": "string",
+          "minLength": 1
+        },
+        "observed": {
+          "type": "string",
+          "minLength": 1
+        },
+        "detected_by": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Recommended vocabulary: user | model | validator | test | tool-error | none. Left a string to match proposed_by and accepted_by rather than stacking a second migration; 'tool-error' matters because a defect surfaced by a tool refusing is a different detection route from a person noticing, and conflating them overstates human vigilance."
+        },
+        "cost": {
+          "type": [
+            "object",
+            "string",
+            "null"
+          ],
+          "description": "Honest and optional. Omit when unknown rather than guessing."
+        },
+        "remediation": {
+          "$ref": "#/$defs/remediation"
+        },
+        "recurred_after_acceptance": {
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "description": "The headline signal. A fault whose remediation was accepted and which then recurred means the loop did not absorb the rule, and that is the most valuable row in the file. Its own field rather than an inference, so it can be queried and surfaced distinctly."
+        },
+        "evidence_refs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "abstract": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "One sanitized line, safe to publish. The publish/retain split: keep locators and specifics internally, publish this."
+        }
+      }
+    }
+  }
+}

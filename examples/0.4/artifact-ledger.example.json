@@ -1,0 +1,23 @@
+{
+  "id": "artifact-product-page-html",
+  "name": "Accessible product page",
+  "role": "deliverable",
+  "media_type": "text/html",
+  "locator": "deliverables/product-page.html",
+  "status": "accepted",
+  "version": "1.0",
+  "produced_by_task": "task-build-product-page",
+  "derived_from": ["artifact-product-copy"],
+  "satisfies": ["ac-keyboard", "ac-theme"],
+  "integrity": { "algorithm": "sha256", "digest": "<computed at acceptance>" },
+  "verification": {
+    "status": "passed",
+    "verified_by": "html-audit",
+    "method": "structural and contrast audit",
+    "result": "Passed bundled checks",
+    "evidence_refs": []
+  },
+  "sensitivity": "public",
+  "supersedes": null,
+  "notes": "Worked example of an accepted artifact record: portable locator, producing task, derivation, satisfied criteria, and verification."
+}

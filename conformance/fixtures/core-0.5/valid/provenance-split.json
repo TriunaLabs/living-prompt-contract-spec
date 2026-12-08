@@ -1,0 +1,68 @@
+{
+  "lpc_version": "0.5",
+  "contract_id": "fixture-provenance-split",
+  "revision": 1,
+  "status": "active",
+  "title": "Provenance split fixture",
+  "original_request": "Exercise the 0.5 history provenance fields end to end.",
+  "profile": {
+    "primary": "general",
+    "extensions": []
+  },
+  "authority": {
+    "owner": "user",
+    "model_may_propose": true,
+    "approval_required_for": [
+      "objective",
+      "constraints",
+      "acceptance_criteria",
+      "authority",
+      "project_state"
+    ]
+  },
+  "objective": {
+    "statement": "Demonstrate a canonical 0.5 contract whose history names author, authorizer, and mechanism separately.",
+    "deliverables": [],
+    "success_criteria": []
+  },
+  "project_state": {
+    "phase": "discovery",
+    "readiness": "not-evaluated",
+    "outcome_status": "unmeasured",
+    "summary": null
+  },
+  "constraints": [],
+  "requirements": [],
+  "assumptions": [],
+  "unknowns": [],
+  "findings": [],
+  "decisions": [],
+  "corrections": [],
+  "tasks": [],
+  "evidence": [],
+  "artifacts": [],
+  "acceptance_criteria": [],
+  "continuation": {
+    "next_actions": []
+  },
+  "history": [
+    {
+      "revision": 0,
+      "timestamp": null,
+      "proposed_by": "assistant (draft model)",
+      "accepted_by": "user",
+      "applied_by": "manual",
+      "summary": "Initial draft created by the model, accepted by the user"
+    },
+    {
+      "revision": 1,
+      "timestamp": null,
+      "proposed_by": "assistant (draft model)",
+      "accepted_by": "user",
+      "applied_by": "apply_lpc_patch.py",
+      "summary": "Objective statement filled after acceptance",
+      "base_integrity": "sha256:0000000000000000000000000000000000000000000000000000000000000000"
+    }
+  ],
+  "work_items": []
+}

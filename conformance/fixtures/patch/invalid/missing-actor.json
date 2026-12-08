@@ -1,0 +1,11 @@
+{
+  "base_revision": 2,
+  "summary": "No actor supplied",
+  "operations": [
+    {
+      "op": "add",
+      "path": "/constraints/-",
+      "value": "Keep it short"
+    }
+  ]
+}

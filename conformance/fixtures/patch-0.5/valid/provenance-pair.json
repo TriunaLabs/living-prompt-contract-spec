@@ -1,0 +1,20 @@
+{
+  "base_revision": 1,
+  "proposed_by": "claude-opus-5",
+  "accepted_by": "the owner",
+  "summary": "Record a finding",
+  "timestamp": "2026-10-02T11:00:00-07:00",
+  "operations": [
+    {
+      "op": "add",
+      "path": "/findings/-",
+      "value": {
+        "id": "finding-900",
+        "text": "A patch envelope is itself a record with provenance.",
+        "status": "candidate",
+        "confidence": "medium",
+        "evidence_refs": []
+      }
+    }
+  ]
+}

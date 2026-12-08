@@ -1,0 +1,12 @@
+{
+  "base_revision": 7,
+  "actor": "user",
+  "summary": "Stale base revision",
+  "operations": [
+    {
+      "op": "add",
+      "path": "/constraints/-",
+      "value": "One page maximum"
+    }
+  ]
+}

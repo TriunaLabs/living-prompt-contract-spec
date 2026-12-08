@@ -1,0 +1,12 @@
+{
+  "base_revision": 2,
+  "actor": "user",
+  "summary": "Unsupported operation",
+  "operations": [
+    {
+      "op": "move",
+      "path": "/constraints/-",
+      "value": "x"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "base_revision": 1,
+  "proposed_by": "claude-opus-5",
+  "accepted_by": "the owner",
+  "summary": "Record a finding",
+  "timestamp": "2026-10-02T11:00:00-07:00",
+  "operations": [
+    {
+      "op": "replace",
+      "path": "/history/0/accepted_by",
+      "value": "someone"
+    }
+  ]
+}

@@ -1,0 +1,117 @@
+{
+  "lpc_version": "0.4",
+  "contract_id": "air-quality-history-5f9cf4",
+  "revision": 0,
+  "status": "draft",
+  "title": "Air Quality History",
+  "original_request": "Build a website that lets people enter a location and see how its air quality has changed historically, using public monitoring data.",
+  "profile": {
+    "primary": "general",
+    "extensions": []
+  },
+  "authority": {
+    "owner": "user",
+    "model_may_propose": true,
+    "approval_required_for": [
+      "objective",
+      "deliverables",
+      "constraints",
+      "acceptance_criteria",
+      "authority",
+      "accepted_decisions",
+      "project_state"
+    ]
+  },
+  "objective": {
+    "statement": "",
+    "deliverables": [],
+    "success_criteria": []
+  },
+  "project_state": {
+    "phase": "discovery",
+    "readiness": "not-evaluated",
+    "outcome_status": "unmeasured",
+    "summary": null
+  },
+  "runtime": {
+    "conformance_level": null,
+    "capabilities": {
+      "code_execution": null,
+      "file_persistence": null,
+      "validator_available": null,
+      "canonical_write_authority": null
+    },
+    "notes": null
+  },
+  "constraints": [],
+  "requirements": [],
+  "assumptions": [],
+  "unknowns": [
+    {
+      "id": "unknown-objective",
+      "question": "What outcome defines success?",
+      "impact": "Anchors every later decision.",
+      "priority": "high",
+      "status": "open",
+      "family": "Objective"
+    },
+    {
+      "id": "unknown-deliverables",
+      "question": "What tangible outputs are expected?",
+      "impact": "Separates activity from results.",
+      "priority": "high",
+      "status": "open",
+      "family": "Deliverables"
+    },
+    {
+      "id": "unknown-constraints",
+      "question": "Which limits apply to this work?",
+      "impact": "Unstated constraints surface as late failures.",
+      "priority": "medium",
+      "status": "open",
+      "family": "Constraints",
+      "input": {
+        "type": "multichoice",
+        "allow_other": true,
+        "options": [
+          {
+            "value": "Hard deadline"
+          },
+          {
+            "value": "Fixed budget"
+          },
+          {
+            "value": "Specific tools or platforms required"
+          },
+          {
+            "value": "Limited people / solo effort"
+          },
+          {
+            "value": "No hard constraints"
+          }
+        ]
+      }
+    }
+  ],
+  "findings": [],
+  "decisions": [],
+  "corrections": [],
+  "tasks": [],
+  "evidence": [],
+  "artifacts": [],
+  "acceptance_criteria": [],
+  "work_items": [],
+  "continuation": {
+    "next_actions": [
+      "Ask up to 3 highest-value open questions"
+    ]
+  },
+  "history": [
+    {
+      "revision": 0,
+      "timestamp": null,
+      "actor": "builder",
+      "summary": "Initial draft created by PromptCharter"
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "lpc_version": "0.5",
+  "contract_id": "fixture-actor-in-history",
+  "revision": 0,
+  "status": "draft",
+  "title": "Invalid: 0.4 actor field inside a 0.5 history entry",
+  "original_request": "A 0.5 contract whose history claims a bare actor instead of the provenance split. This is the exact shape that let a model-authored draft record itself as the user.",
+  "profile": {
+    "primary": "general",
+    "extensions": []
+  },
+  "authority": {
+    "owner": "user",
+    "model_may_propose": true,
+    "approval_required_for": [
+      "objective",
+      "authority"
+    ]
+  },
+  "objective": {
+    "statement": "",
+    "deliverables": [],
+    "success_criteria": []
+  },
+  "project_state": {
+    "phase": "discovery",
+    "readiness": "not-evaluated",
+    "outcome_status": "unmeasured",
+    "summary": null
+  },
+  "constraints": [],
+  "requirements": [],
+  "assumptions": [],
+  "unknowns": [],
+  "findings": [],
+  "decisions": [],
+  "corrections": [],
+  "tasks": [],
+  "evidence": [],
+  "artifacts": [],
+  "acceptance_criteria": [],
+  "continuation": {
+    "next_actions": []
+  },
+  "history": [
+    {
+      "revision": 0,
+      "timestamp": null,
+      "actor": "user",
+      "summary": "Initial draft created"
+    }
+  ],
+  "work_items": []
+}

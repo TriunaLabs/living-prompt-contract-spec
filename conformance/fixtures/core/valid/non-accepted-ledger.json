@@ -1,0 +1,233 @@
+{
+  "lpc_version": "0.4",
+  "contract_id": "fixture-non-accepted-ledger",
+  "revision": 3,
+  "status": "active",
+  "title": "Ledger carrying rejected and superseded records",
+  "original_request": "Compare three vendors and write it up.",
+  "profile": {
+    "primary": "general",
+    "extensions": []
+  },
+  "authority": {
+    "owner": "user",
+    "model_may_propose": true,
+    "approval_required_for": [
+      "objective",
+      "deliverables",
+      "constraints",
+      "acceptance_criteria",
+      "authority",
+      "accepted_decisions",
+      "project_state"
+    ]
+  },
+  "objective": {
+    "statement": "Produce a defensible vendor comparison.",
+    "deliverables": [],
+    "success_criteria": []
+  },
+  "project_state": {
+    "phase": "execution",
+    "readiness": "ready",
+    "outcome_status": "measuring",
+    "summary": "Report superseded once after an accepted correction."
+  },
+  "runtime": {
+    "conformance_level": null,
+    "capabilities": {
+      "code_execution": null,
+      "file_persistence": null,
+      "validator_available": null,
+      "canonical_write_authority": null
+    },
+    "notes": null
+  },
+  "constraints": [],
+  "requirements": [
+    {
+      "id": "req-cite-every-claim",
+      "text": "Every comparative claim cites a source.",
+      "status": "accepted",
+      "source_locator": "answer to unknown-source-policy",
+      "locked": true,
+      "scope_effect": null,
+      "clarification": null
+    },
+    {
+      "id": "req-include-pricing",
+      "text": "Include list pricing for each vendor.",
+      "status": "rejected",
+      "source_locator": "decision-scope-pricing",
+      "locked": false,
+      "scope_effect": null,
+      "clarification": null
+    }
+  ],
+  "assumptions": [
+    {
+      "id": "assumption-pricing-public",
+      "text": "Vendor pricing is publicly listed.",
+      "status": "rejected"
+    }
+  ],
+  "unknowns": [],
+  "findings": [
+    {
+      "id": "finding-vendor-b-misread",
+      "text": "Vendor B was initially classified as self-hosted.",
+      "status": "rejected",
+      "confidence": "low",
+      "evidence_refs": [],
+      "work_item": null
+    },
+    {
+      "id": "finding-vendor-a-limits",
+      "text": "Vendor A caps concurrent jobs at 20.",
+      "status": "accepted",
+      "confidence": "high",
+      "evidence_refs": [
+        "evidence-vendor-a-docs"
+      ],
+      "work_item": null
+    }
+  ],
+  "decisions": [],
+  "corrections": [
+    {
+      "id": "correction-vendor-b",
+      "mistake": "Vendor B was recorded as self-hosted in the first draft of the comparison.",
+      "correction": "Vendor B is a managed service; the classification was reversed and the report reissued as v1.1.",
+      "impact": "One row of the comparison changed; the overall recommendation did not.",
+      "detected_by": "owner-review",
+      "status": "accepted",
+      "supersedes": "finding-vendor-b-misread"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "task-draft-report",
+      "text": "Draft the comparison",
+      "scope": "project",
+      "kind": "deliverable",
+      "status": "completed",
+      "measure": "Report covers three vendors with citations",
+      "result": "Draft produced, then revised after the correction",
+      "verified_by": "owner-review",
+      "artifact_refs": [
+        "artifact-report-v2"
+      ],
+      "evidence_refs": [],
+      "work_item": null
+    },
+    {
+      "id": "task-pricing-table",
+      "text": "Build a pricing table",
+      "scope": "project",
+      "kind": "research",
+      "status": "cancelled",
+      "measure": "Table lists list price per vendor",
+      "result": "Cancelled: pricing is not published",
+      "verified_by": null,
+      "artifact_refs": [],
+      "evidence_refs": [],
+      "work_item": null
+    }
+  ],
+  "evidence": [
+    {
+      "id": "evidence-vendor-a-docs",
+      "title": "Vendor A published limits",
+      "url": "https://example.invalid/a",
+      "status": "accepted"
+    }
+  ],
+  "artifacts": [
+    {
+      "media_type": "text/markdown",
+      "derived_from": [],
+      "satisfies": [],
+      "integrity": null,
+      "sensitivity": "public",
+      "notes": null,
+      "id": "artifact-report-v1",
+      "name": "Comparison report v1",
+      "role": "report",
+      "locator": "reports/comparison-v1.md",
+      "status": "superseded",
+      "version": "1.0",
+      "produced_by_task": "task-draft-report",
+      "supersedes": null,
+      "verification": {
+        "status": "passed",
+        "verified_by": "owner-review",
+        "method": "manual review",
+        "result": "Accepted before the correction",
+        "evidence_refs": []
+      },
+      "work_item": null
+    },
+    {
+      "media_type": "text/markdown",
+      "derived_from": [],
+      "satisfies": [],
+      "integrity": null,
+      "sensitivity": "public",
+      "notes": null,
+      "id": "artifact-report-v2",
+      "name": "Comparison report v1.1",
+      "role": "report",
+      "locator": "reports/comparison-v1.1.md",
+      "status": "accepted",
+      "version": "1.1",
+      "produced_by_task": "task-draft-report",
+      "supersedes": "artifact-report-v1",
+      "verification": {
+        "status": "passed",
+        "verified_by": "owner-review",
+        "method": "manual review",
+        "result": "Correction applied and accepted",
+        "evidence_refs": []
+      },
+      "work_item": null
+    }
+  ],
+  "acceptance_criteria": [
+    {
+      "id": "ac-1",
+      "text": "Every comparative claim carries a citation",
+      "status": "proposed"
+    }
+  ],
+  "continuation": {
+    "next_actions": []
+  },
+  "history": [
+    {
+      "revision": 0,
+      "timestamp": null,
+      "actor": "user",
+      "summary": "Initial draft created"
+    },
+    {
+      "revision": 1,
+      "timestamp": null,
+      "actor": "user",
+      "summary": "Accepted objective"
+    },
+    {
+      "revision": 2,
+      "timestamp": null,
+      "actor": "user",
+      "summary": "Accepted report v1"
+    },
+    {
+      "revision": 3,
+      "timestamp": null,
+      "actor": "user",
+      "summary": "Accepted correction; report v1 superseded by v1.1",
+      "base_integrity": "sha256:0000000000000000000000000000000000000000000000000000000000000000"
+    }
+  ],
+  "work_items": []
+}

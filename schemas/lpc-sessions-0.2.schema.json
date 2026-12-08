@@ -1,0 +1,89 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://triunalabs.com/schemas/lpc-sessions-0.2.schema.json",
+  "title": "LPC 0.2 Session Index",
+  "description": "Sidecar index of the sessions worked against one contract: which host did what, on which revision, and whether anything is still live. It is never a second contract; it holds no project state, no deliverables, and no transcript. The audit log answers how a revision changed; this answers which chat changed it.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["lpc_sessions_version", "contract_id", "sessions"],
+  "properties": {
+    "lpc_sessions_version": {"const": "0.2"},
+    "contract_id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "The contract every session in this index was worked against."
+    },
+    "sessions": {
+      "type": "array",
+      "items": {"$ref": "#/$defs/session"}
+    }
+  },
+  "$defs": {
+    "integrity": {
+      "type": ["string", "null"],
+      "pattern": "^sha256:[0-9a-f]{64}$",
+      "description": "Canonical integrity hash from deterministic tooling only. Null where no tooling could compute it, never a fabricated value."
+    },
+    "session": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["session_id", "host", "started_at", "ended_at", "base_revision"],
+      "allOf": [
+        {
+          "$comment": "A live session has not left anything behind yet, so it must not assert a state it never reached. This is the one cross-field rule expressible here; the others (unique session ids, end_revision >= base_revision, ended_at >= started_at) need the deterministic validator in session_index.py.",
+          "if": {"properties": {"ended_at": {"type": "null"}}, "required": ["ended_at"]},
+          "then": {
+            "properties": {
+              "end_revision": {"type": "null"},
+              "end_integrity": {"type": "null"}
+            }
+          }
+        }
+      ],
+      "properties": {
+        "session_id": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Host-native id where one exists, otherwise generated. Unique within this index."
+        },
+        "host": {
+          "type": "string",
+          "minLength": 1,
+          "description": "claude-code, claude-ai, grok, cursor, chatgpt, copilot, gemini, mcp, other: free-form because the list of harnesses is not ours to close."
+        },
+        "started_at": {"type": "string", "format": "date-time"},
+        "ended_at": {
+          "type": ["string", "null"],
+          "format": "date-time",
+          "description": "Null while the session is live. A live session is the fork risk this index exists to surface."
+        },
+        "base_revision": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "The contract revision this session opened on."
+        },
+        "base_integrity": {"$ref": "#/$defs/integrity"},
+        "end_revision": {
+          "type": ["integer", "null"],
+          "minimum": 0,
+          "description": "The revision the session left. Null while live."
+        },
+        "end_integrity": {"$ref": "#/$defs/integrity"},
+        "conformance_level": {
+          "type": ["string", "null"],
+          "enum": ["LPC-P", "LPC-E", "LPC-M", "LPC-X", null],
+          "description": "What this host actually confirmed, which may differ session to session for the same contract."
+        },
+        "task_ids": {
+          "type": "array",
+          "items": {"type": "string", "minLength": 1},
+          "description": "Session-scoped work units created or closed here. Ids only: the work itself lives in the contract, and duplicating it would make this a second source of truth."
+        },
+        "checkpoint": {
+          "type": ["string", "null"],
+          "description": "Portable locator of a checkpoint written when the session ended, if one was."
+        }
+      }
+    }
+  }
+}

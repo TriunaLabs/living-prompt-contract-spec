@@ -1,0 +1,56 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://triunalabs.com/schemas/lpc-patch-0.2.schema.json",
+  "title": "Living Prompt Contract 0.2 Patch Envelope",
+  "description": "A proposed, revision-guarded change to an LPC contract, derived from what the reference patch tool (apply_lpc_patch.py) accepts. The tool additionally enforces: base_revision must equal the contract's current revision; base_integrity, when present, must equal the contract's canonical integrity; /lpc_version may only be replaced from 0.1 to 0.2 under the explicit --allow-version-migration flag; and the patched result must pass full contract validation before it is written.",
+  "type": "object",
+  "additionalProperties": true,
+  "required": ["base_revision", "actor", "summary", "operations"],
+  "properties": {
+    "base_revision": {"type": "integer", "minimum": 0},
+    "base_integrity": {
+      "type": ["string", "null"],
+      "pattern": "^sha256:[0-9a-f]{64}$",
+      "description": "Canonical integrity of the contract this patch was computed against: sha256 of the contract serialised with 2-space indent and a trailing newline. Optional, because a model composing a patch by hand may not have it. When present it is ENFORCED and must equal the target contract's canonical integrity: revision numbers collide across diverged copies, so the integer guard alone cannot distinguish a stale patch from a patch aimed at a different contract at the same revision."
+    },
+    "actor": {"type": "string", "minLength": 1},
+    "summary": {"type": "string", "minLength": 1},
+    "timestamp": {"type": ["string", "null"]},
+    "operations": {
+      "type": "array",
+      "minItems": 1,
+      "items": {"$ref": "#/$defs/operation"}
+    }
+  },
+  "$defs": {
+    "operation": {
+      "type": "object",
+      "required": ["op", "path"],
+      "properties": {
+        "op": {"enum": ["add", "replace", "remove"]},
+        "path": {
+          "type": "string",
+          "pattern": "^/",
+          "allOf": [
+            {
+              "not": {"pattern": "^/(contract_id|revision|history|original_request)(/|$)"},
+              "$comment": "Permanently protected paths; never patchable."
+            },
+            {
+              "not": {"pattern": "^/authority/owner(/|$)"},
+              "$comment": "Owner changes require an explicit governance action outside the ordinary patch flow."
+            }
+          ],
+          "description": "JSON Pointer into the contract. /lpc_version is schema-legal but the tool accepts it only as an explicit 0.1-to-0.2 migration under --allow-version-migration."
+        },
+        "value": {
+          "description": "New value for add and replace operations; ignored for remove. The tool treats a missing value as null."
+        },
+        "source_locator": {
+          "type": ["string", "null"],
+          "description": "Optional stable identifier of the prompt, paste, or turn that produced this operation (e.g. session.turn.9, paste-3), preserving where each change came from."
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,121 @@
+{
+  "lpc_version": "0.4",
+  "contract_id": "fixture-locked-with-override",
+  "revision": 2,
+  "status": "active",
+  "title": "Locked records with a recorded override",
+  "original_request": "Write the onboarding guide in our house voice.",
+  "profile": {
+    "primary": "general",
+    "extensions": []
+  },
+  "authority": {
+    "owner": "user",
+    "model_may_propose": true,
+    "approval_required_for": [
+      "objective",
+      "deliverables",
+      "constraints",
+      "acceptance_criteria",
+      "authority",
+      "accepted_decisions",
+      "project_state"
+    ]
+  },
+  "objective": {
+    "statement": "Publish an onboarding guide that holds the house voice.",
+    "deliverables": [],
+    "success_criteria": []
+  },
+  "project_state": {
+    "phase": "discovery",
+    "readiness": "not-evaluated",
+    "outcome_status": "unmeasured",
+    "summary": null
+  },
+  "runtime": {
+    "conformance_level": null,
+    "capabilities": {
+      "code_execution": null,
+      "file_persistence": null,
+      "validator_available": null,
+      "canonical_write_authority": null
+    },
+    "notes": null
+  },
+  "constraints": [
+    {
+      "id": "constraint-voice",
+      "text": "Second person, present tense, no exclamation marks.",
+      "locked": true
+    }
+  ],
+  "requirements": [
+    {
+      "id": "req-reading-level",
+      "text": "Reads at grade 9 or below.",
+      "status": "accepted",
+      "source_locator": "answer to unknown-audience",
+      "locked": true,
+      "scope_effect": null,
+      "clarification": null
+    }
+  ],
+  "assumptions": [],
+  "unknowns": [
+    {
+      "id": "unknown-audience",
+      "question": "Who reads this on day one?",
+      "family": "Audience",
+      "priority": "high",
+      "impact": "Voice and reading level both depend on it.",
+      "status": "answered",
+      "answer": "New hires with no prior domain experience.",
+      "locked": true
+    }
+  ],
+  "findings": [],
+  "decisions": [
+    {
+      "id": "decision-voice",
+      "text": "House voice is fixed for the whole guide.",
+      "rationale": "Voice drift is the classic long-session failure",
+      "decided_by": "user",
+      "status": "accepted",
+      "locked": true
+    }
+  ],
+  "corrections": [],
+  "tasks": [],
+  "evidence": [],
+  "artifacts": [],
+  "acceptance_criteria": [],
+  "continuation": {
+    "next_actions": []
+  },
+  "history": [
+    {
+      "revision": 0,
+      "timestamp": null,
+      "actor": "user",
+      "summary": "Initial draft created"
+    },
+    {
+      "revision": 1,
+      "timestamp": null,
+      "actor": "user",
+      "summary": "Accepted and locked the voice constraint"
+    },
+    {
+      "revision": 2,
+      "timestamp": null,
+      "actor": "user",
+      "summary": "Human override: widened the locked reading-level requirement",
+      "base_integrity": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+      "locked_override": [
+        "/requirements/0"
+      ]
+    }
+  ],
+  "work_items": []
+}

@@ -1,0 +1,140 @@
+{
+  "lpc_version": "0.4",
+  "contract_id": "fixture-completed-deliverable",
+  "revision": 2,
+  "status": "active",
+  "title": "Completed deliverable fixture",
+  "original_request": "Produce a one-page summary document.",
+  "profile": {
+    "primary": "general",
+    "extensions": []
+  },
+  "authority": {
+    "owner": "user",
+    "model_may_propose": true,
+    "approval_required_for": [
+      "objective",
+      "constraints",
+      "acceptance_criteria"
+    ]
+  },
+  "objective": {
+    "statement": "Deliver a verified one-page summary.",
+    "deliverables": [
+      "Summary document"
+    ],
+    "success_criteria": [
+      "Summary accepted by the owner"
+    ]
+  },
+  "project_state": {
+    "phase": "execution",
+    "readiness": "ready",
+    "outcome_status": "measuring",
+    "summary": "Summary produced and verified; outcome measurement in progress."
+  },
+  "runtime": {
+    "conformance_level": "LPC-E",
+    "capabilities": {
+      "code_execution": true,
+      "file_persistence": true,
+      "validator_available": true,
+      "canonical_write_authority": true
+    },
+    "notes": null
+  },
+  "constraints": [],
+  "requirements": [],
+  "assumptions": [],
+  "unknowns": [],
+  "findings": [],
+  "decisions": [
+    {
+      "id": "decision-scope",
+      "text": "The summary covers Q3 results only.",
+      "rationale": "Owner limited scope during the interview",
+      "decided_by": "user",
+      "status": "accepted",
+      "locked": true
+    }
+  ],
+  "corrections": [],
+  "tasks": [
+    {
+      "id": "task-write-summary",
+      "text": "Write and verify the summary document",
+      "scope": "project",
+      "kind": "deliverable",
+      "status": "completed",
+      "measure": "Summary exists, is one page, and passes owner review",
+      "result": "One-page summary produced and reviewed",
+      "verified_by": "owner-review",
+      "artifact_refs": [
+        "artifact-summary"
+      ],
+      "evidence_refs": [],
+      "work_item": null
+    }
+  ],
+  "evidence": [],
+  "artifacts": [
+    {
+      "id": "artifact-summary",
+      "name": "One-page summary",
+      "role": "deliverable",
+      "media_type": "text/markdown",
+      "locator": "deliverables/summary.md",
+      "status": "accepted",
+      "version": "1.0",
+      "produced_by_task": "task-write-summary",
+      "derived_from": [],
+      "satisfies": [],
+      "integrity": null,
+      "verification": {
+        "status": "passed",
+        "verified_by": "owner-review",
+        "method": "manual review",
+        "result": "Accepted without changes",
+        "evidence_refs": []
+      },
+      "sensitivity": "public",
+      "supersedes": null,
+      "notes": null,
+      "work_item": null
+    }
+  ],
+  "acceptance_criteria": [
+    {
+      "id": "ac-1",
+      "text": "Summary accepted by the owner",
+      "status": "proposed"
+    }
+  ],
+  "continuation": {
+    "next_actions": [
+      "Measure outcome"
+    ]
+  },
+  "history": [
+    {
+      "revision": 0,
+      "timestamp": null,
+      "actor": "user",
+      "summary": "Initial draft created"
+    },
+    {
+      "revision": 1,
+      "timestamp": null,
+      "actor": "user",
+      "summary": "Accepted objective and task plan"
+    },
+    {
+      "revision": 2,
+      "timestamp": null,
+      "actor": "user",
+      "summary": "Accepted completed deliverable and artifact",
+      "base_integrity": "sha256:0000000000000000000000000000000000000000000000000000000000000000"
+    }
+  ],
+  "work_items": []
+}

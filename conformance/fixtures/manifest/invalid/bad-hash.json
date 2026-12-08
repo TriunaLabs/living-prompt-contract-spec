@@ -1,0 +1,15 @@
+{
+  "manifest_version": "0.2",
+  "builder_version": "0.2.0",
+  "core_version": "lpc-core@0.2",
+  "profiles": [
+    "lpc/general@0.2"
+  ],
+  "contract_id": "x",
+  "files": [
+    {
+      "path": "contract.lpc.json",
+      "sha256": "not-a-hash"
+    }
+  ]
+}

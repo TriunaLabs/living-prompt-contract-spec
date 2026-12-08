@@ -1,0 +1,2 @@
+# Preserve the bytes identified by the release manifest across platforms.
+* -text

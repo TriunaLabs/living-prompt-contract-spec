@@ -1,0 +1,68 @@
+{
+  "profile_id": "lpc/application-build@0.2",
+  "name": "Application Build",
+  "version": "0.2",
+  "inherits": "lpc-core@0.2",
+  "description": "Software, websites, automations, integrations, and technical systems.",
+  "field_families": [
+    {
+      "id": "users",
+      "name": "Users and workflows",
+      "fields": [
+        {
+          "id": "target-users",
+          "prompt": "Who are the primary users and what do they need to accomplish?",
+          "blocking": true,
+          "impact": "Determines scope, interface, and acceptance tests."
+        }
+      ]
+    },
+    {
+      "id": "platform",
+      "name": "Platform and deployment",
+      "fields": [
+        {
+          "id": "primary-platform",
+          "prompt": "What platform should the first release target?",
+          "blocking": true,
+          "impact": "Constrains architecture and available APIs."
+        }
+      ]
+    },
+    {
+      "id": "mvp",
+      "name": "MVP boundary",
+      "fields": [
+        {
+          "id": "mvp-boundary",
+          "prompt": "What is the smallest first deliverable that would be useful?",
+          "blocking": true,
+          "impact": "Prevents silent scope growth."
+        }
+      ]
+    }
+  ],
+  "signals": {
+    "exact_phrases": [
+      "build an app",
+      "build a website"
+    ],
+    "strong_keywords": [
+      "build",
+      "app",
+      "website",
+      "api",
+      "automation",
+      "software"
+    ],
+    "related_keywords": [
+      "deploy",
+      "database",
+      "login"
+    ],
+    "conflicting_signals": [
+      "write an article",
+      "research question"
+    ]
+  }
+}

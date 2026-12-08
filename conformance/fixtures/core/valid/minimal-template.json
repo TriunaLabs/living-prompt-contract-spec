@@ -1,0 +1,69 @@
+{
+  "lpc_version": "0.4",
+  "contract_id": "project-id",
+  "revision": 0,
+  "status": "draft",
+  "title": "Project title",
+  "original_request": "Preserve the user's request verbatim here.",
+  "profile": {
+    "primary": "general",
+    "extensions": []
+  },
+  "authority": {
+    "owner": "user",
+    "model_may_propose": true,
+    "approval_required_for": [
+      "objective",
+      "deliverables",
+      "constraints",
+      "acceptance_criteria",
+      "authority",
+      "accepted_decisions",
+      "project_state"
+    ]
+  },
+  "objective": {
+    "statement": "",
+    "deliverables": [],
+    "success_criteria": []
+  },
+  "project_state": {
+    "phase": "discovery",
+    "readiness": "not-evaluated",
+    "outcome_status": "unmeasured",
+    "summary": null
+  },
+  "runtime": {
+    "conformance_level": null,
+    "capabilities": {
+      "code_execution": null,
+      "file_persistence": null,
+      "validator_available": null,
+      "canonical_write_authority": null
+    },
+    "notes": null
+  },
+  "constraints": [],
+  "requirements": [],
+  "assumptions": [],
+  "unknowns": [],
+  "findings": [],
+  "decisions": [],
+  "corrections": [],
+  "tasks": [],
+  "evidence": [],
+  "artifacts": [],
+  "acceptance_criteria": [],
+  "continuation": {
+    "next_actions": []
+  },
+  "history": [
+    {
+      "revision": 0,
+      "timestamp": null,
+      "actor": "user",
+      "summary": "Initial draft created"
+    }
+  ],
+  "work_items": []
+}

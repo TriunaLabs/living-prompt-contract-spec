@@ -1,0 +1,668 @@
+{
+  "lpc_version": "0.4",
+  "contract_id": "accessible-product-site",
+  "revision": 2,
+  "status": "checkpointed",
+  "title": "Accessible one-page product site",
+  "original_request": "Build and publish an accessible one-page product site, with a verified HTML deliverable and a downloadable source bundle.",
+  "profile": {
+    "primary": "application",
+    "extensions": []
+  },
+  "authority": {
+    "owner": "user",
+    "model_may_propose": true,
+    "approval_required_for": [
+      "objective",
+      "deliverables",
+      "constraints",
+      "acceptance_criteria",
+      "authority",
+      "accepted_decisions",
+      "project_state"
+    ]
+  },
+  "objective": {
+    "statement": "Design, implement, verify, package, and publish a single-page product website that is accessible to keyboard and assistive-technology users.",
+    "deliverables": [
+      {
+        "id": "deliverable-site-html",
+        "text": "A self-contained, verified one-page HTML product site with any local supporting assets."
+      },
+      {
+        "id": "deliverable-source-bundle",
+        "text": "A downloadable source bundle containing the complete editable site source and run or deployment instructions."
+      },
+      {
+        "id": "deliverable-publication",
+        "text": "A publicly reachable deployment of the verified site with a working source-bundle download."
+      }
+    ],
+    "success_criteria": [
+      {
+        "id": "success-primary-flow",
+        "text": "A visitor can understand the product, follow the primary call to action, and download the source bundle from one page."
+      },
+      {
+        "id": "success-accessibility",
+        "text": "The delivered page passes the agreed automated checks and a documented keyboard and semantic-structure review."
+      },
+      {
+        "id": "success-publication",
+        "text": "The published URL and bundle download are independently re-opened and verified after deployment."
+      }
+    ]
+  },
+  "project_state": {
+    "phase": "discovery",
+    "readiness": "blocked",
+    "outcome_status": "unmeasured",
+    "summary": "The contract and checkpoints are prepared. Site implementation and publication are blocked until product content, brand direction, and a deployment target are supplied or explicitly delegated."
+  },
+  "constraints": [
+    {
+      "id": "constraint-one-page",
+      "text": "The product experience must be contained in one page."
+    },
+    {
+      "id": "constraint-accessible",
+      "text": "Accessibility must be verified with both automated checks and documented human review; automated results alone are not certification."
+    },
+    {
+      "id": "constraint-downloadable-source",
+      "text": "The published page must expose a downloadable source bundle that corresponds to the verified deliverable."
+    },
+    {
+      "id": "constraint-secrets",
+      "text": "Deployment credentials and secrets must not be embedded in the site, bundle, contract, or checkpoints."
+    },
+    {
+      "id": "constraint-no-unapproved-brand-invention",
+      "text": "Do not invent consequential product claims, pricing, legal terms, testimonials, or brand assets without user approval."
+    }
+  ],
+  "requirements": [],
+  "assumptions": [
+    {
+      "id": "assumption-static-site",
+      "text": "A static HTML/CSS site is sufficient unless the product brief requires application behavior.",
+      "status": "unverified"
+    },
+    {
+      "id": "assumption-bundle-format",
+      "text": "A ZIP archive is an acceptable downloadable source-bundle format.",
+      "status": "unverified"
+    },
+    {
+      "id": "assumption-accessibility-target",
+      "text": "Applicable WCAG 2.2 Level AA success criteria are the accessibility target.",
+      "status": "unverified"
+    },
+    {
+      "id": "assume-no-compliance",
+      "statement": "No constraints apply.",
+      "status": "proposed",
+      "risk": "Rules may apply after all."
+    }
+  ],
+  "unknowns": [
+    {
+      "id": "unknown-product-brief",
+      "question": "What product, audience, value proposition, proof points, call to action, and required legal copy should the page present?",
+      "family": "Problem and users",
+      "impact": "These inputs determine the information architecture, content, visuals, and primary flow; inventing them could create false product claims.",
+      "priority": "high",
+      "status": "open"
+    },
+    {
+      "id": "unknown-brand-assets",
+      "question": "Which brand system, logo, imagery, voice, and reference sites should govern the page?",
+      "family": "Brand system",
+      "impact": "The answer materially changes visual design, asset rights, and content tone.",
+      "priority": "high",
+      "status": "open"
+    },
+    {
+      "id": "unknown-deployment-target",
+      "question": "Where should the site be published, under which domain, and who authorizes deployment?",
+      "family": "Platform",
+      "impact": "Publication cannot proceed without a target, access path, and authorization boundary.",
+      "priority": "high",
+      "status": "open"
+    },
+    {
+      "id": "unknown-compatibility",
+      "question": "Which browsers, devices, viewport ranges, and assistive technologies require explicit support?",
+      "family": "Accessibility",
+      "impact": "The support matrix determines testing scope and may constrain implementation choices.",
+      "priority": "medium",
+      "status": "open"
+    },
+    {
+      "id": "unknown-bundle-license",
+      "question": "What archive format, license, and third-party asset policy should apply to the source bundle?",
+      "family": "Licensing and packaging",
+      "impact": "The answer affects redistribution rights and the exact bundle contents.",
+      "priority": "medium",
+      "status": "open"
+    }
+  ],
+  "findings": [
+    {
+      "id": "finding-explicit-deliverables",
+      "text": "The request explicitly requires a one-page product site, publication, a verified HTML deliverable, and a downloadable source bundle.",
+      "status": "accepted",
+      "confidence": "high",
+      "evidence_refs": [
+        "evidence-user-request"
+      ],
+      "work_item": null
+    },
+    {
+      "id": "finding-material-inputs-missing",
+      "text": "The request does not identify the product, brand assets, target audience, deployment environment, domain, or browser support matrix.",
+      "status": "accepted",
+      "confidence": "high",
+      "evidence_refs": [
+        "evidence-user-request"
+      ],
+      "work_item": null
+    }
+  ],
+  "decisions": [
+    {
+      "id": "decision-application-profile",
+      "text": "Use the application profile as the primary LPC profile.",
+      "rationale": "The requested deliverable is a website with implementation, verification, packaging, and deployment concerns.",
+      "decided_by": "authorized harness applying the user request",
+      "status": "accepted"
+    },
+    {
+      "id": "decision-preserve-publication-boundary",
+      "text": "Treat site creation, artifact verification, bundle packaging, and publication verification as distinct work units.",
+      "rationale": "Completing a local file does not prove that deployment or the downloadable bundle works after publication.",
+      "decided_by": "authorized harness applying the user request",
+      "status": "accepted"
+    },
+    {
+      "id": "decision-accessibility-evidence",
+      "text": "Require automated checks plus documented keyboard and semantic-structure review before accepting the HTML deliverable.",
+      "rationale": "Automated audits do not establish accessibility by themselves.",
+      "decided_by": "authorized harness applying the explicit accessibility requirement",
+      "status": "accepted"
+    }
+  ],
+  "corrections": [],
+  "tasks": [
+    {
+      "id": "task-lpc-checkpoint",
+      "text": "Create and validate the canonical LPC plus compact Markdown and reader-facing HTML checkpoints.",
+      "scope": "session",
+      "kind": "deliverable",
+      "status": "completed",
+      "measure": "Canonical JSON validates with no errors, the Markdown renderer completes, and the bundled HTML structural and contrast audit passes.",
+      "result": "Created the canonical LPC 0.2 JSON and both checkpoint projections; canonical validation completed without errors or warnings and the HTML audit passed all bundled checks.",
+      "verified_by": "validate_lpc.py, create_checkpoint.py, and audit_checkpoint_html.py",
+      "artifact_refs": [
+        "artifact-contract-json",
+        "artifact-checkpoint-md",
+        "artifact-checkpoint-html"
+      ],
+      "evidence_refs": [],
+      "work_item": null
+    },
+    {
+      "id": "task-requirements",
+      "text": "Resolve the product brief, brand inputs, support matrix, accessibility target, bundle policy, and publication target.",
+      "scope": "project",
+      "kind": "planning",
+      "status": "blocked",
+      "measure": "All high-priority unknowns are answered and acceptance criteria are accepted or visibly patched.",
+      "result": null,
+      "verified_by": null,
+      "artifact_refs": [],
+      "evidence_refs": [],
+      "work_item": null
+    },
+    {
+      "id": "task-build-site",
+      "text": "Implement the one-page product site from the accepted brief.",
+      "scope": "project",
+      "kind": "deliverable",
+      "status": "blocked",
+      "measure": "A local HTML deliverable implements the accepted content and design, loads without missing local assets, and exposes the required primary flow.",
+      "result": null,
+      "verified_by": null,
+      "artifact_refs": [
+        "artifact-site-html"
+      ],
+      "evidence_refs": [],
+      "work_item": null
+    },
+    {
+      "id": "task-validate-site",
+      "text": "Validate HTML, responsive behavior, keyboard operation, semantic structure, accessible names, visible focus, and agreed automated accessibility checks.",
+      "scope": "project",
+      "kind": "validation",
+      "status": "planned",
+      "measure": "Recorded validators and review steps pass against the exact bytes of the release candidate, with limitations disclosed.",
+      "result": null,
+      "verified_by": null,
+      "artifact_refs": [
+        "artifact-site-html",
+        "artifact-site-validation-report"
+      ],
+      "evidence_refs": [],
+      "work_item": null
+    },
+    {
+      "id": "task-package-source",
+      "text": "Create the downloadable source bundle from the verified release candidate.",
+      "scope": "project",
+      "kind": "deliverable",
+      "status": "planned",
+      "measure": "The archive extracts cleanly, contains the complete editable source and instructions, excludes secrets and transient files, and reproduces the verified site.",
+      "result": null,
+      "verified_by": null,
+      "artifact_refs": [
+        "artifact-source-bundle"
+      ],
+      "evidence_refs": [],
+      "work_item": null
+    },
+    {
+      "id": "task-publish-site",
+      "text": "Publish the verified site and source bundle to the authorized deployment target.",
+      "scope": "project",
+      "kind": "execution",
+      "status": "blocked",
+      "measure": "The production URL returns the intended page and the bundle URL downloads the accepted archive over HTTPS.",
+      "result": null,
+      "verified_by": null,
+      "artifact_refs": [
+        "artifact-live-site"
+      ],
+      "evidence_refs": [],
+      "work_item": null
+    },
+    {
+      "id": "task-release-verification",
+      "text": "Independently re-open the live page, exercise the primary flow, and download and inspect the published source bundle.",
+      "scope": "outcome",
+      "kind": "measurement",
+      "status": "planned",
+      "measure": "A release verification record shows the public page and source download work from a fresh session and match the accepted release artifacts.",
+      "result": null,
+      "verified_by": null,
+      "artifact_refs": [
+        "artifact-release-report"
+      ],
+      "evidence_refs": [],
+      "work_item": null
+    },
+    {
+      "id": "task-drift-check",
+      "text": "Run the final drift check for this checkpoint delivery.",
+      "scope": "session",
+      "kind": "validation",
+      "status": "completed",
+      "measure": "Compare the checkpoint artifacts with the original request, objective, constraints, accepted decisions, unknowns, acceptance criteria, and required evidence boundaries.",
+      "result": "Aligned: the contract preserves the requested deliverables, leaves material product and deployment choices open, and does not claim that the site has been built or published.",
+      "verified_by": "contract review against revision 1",
+      "artifact_refs": [
+        "artifact-contract-json",
+        "artifact-checkpoint-md",
+        "artifact-checkpoint-html"
+      ],
+      "evidence_refs": [
+        "evidence-user-request"
+      ],
+      "work_item": null
+    },
+    {
+      "id": "task-blocked-missing-product-audience-brand-content-and-prima",
+      "text": "Missing product, audience, brand, content, and primary-call-to-action brief.",
+      "scope": "project",
+      "kind": "execution",
+      "status": "blocked",
+      "measure": null,
+      "result": null,
+      "verified_by": null,
+      "artifact_refs": [],
+      "evidence_refs": [],
+      "work_item": null
+    },
+    {
+      "id": "task-blocked-missing-authorized-deployment-target-domain-and-",
+      "text": "Missing authorized deployment target, domain, and access path.",
+      "scope": "project",
+      "kind": "execution",
+      "status": "blocked",
+      "measure": null,
+      "result": null,
+      "verified_by": null,
+      "artifact_refs": [],
+      "evidence_refs": [],
+      "work_item": null
+    },
+    {
+      "id": "task-blocked-unaccepted-support-matrix-accessibility-target-a",
+      "text": "Unaccepted support matrix, accessibility target, and source-bundle policy.",
+      "scope": "project",
+      "kind": "execution",
+      "status": "blocked",
+      "measure": null,
+      "result": null,
+      "verified_by": null,
+      "artifact_refs": [],
+      "evidence_refs": [],
+      "work_item": null
+    }
+  ],
+  "evidence": [
+    {
+      "id": "evidence-user-request",
+      "type": "user-instruction",
+      "locator": "conversation:user-request",
+      "text": "Build and publish an accessible one-page product site, with a verified HTML deliverable and a downloadable source bundle."
+    }
+  ],
+  "artifacts": [
+    {
+      "id": "artifact-contract-json",
+      "name": "Canonical Living Prompt Contract",
+      "role": "configuration",
+      "media_type": "application/json",
+      "locator": "product-site.lpc.json",
+      "status": "accepted",
+      "version": "revision-1",
+      "produced_by_task": "task-lpc-checkpoint",
+      "derived_from": [],
+      "satisfies": [
+        "criterion-lpc-valid"
+      ],
+      "integrity": null,
+      "verification": {
+        "status": "passed",
+        "verified_by": "validate_lpc.py",
+        "method": "LPC 0.2 structural and semantic validation",
+        "result": "Valid with 0 errors and 0 warnings.",
+        "evidence_refs": []
+      },
+      "sensitivity": "non-sensitive",
+      "supersedes": null,
+      "notes": "Canonical durable state; projections must not be edited as revisions.",
+      "work_item": null
+    },
+    {
+      "id": "artifact-checkpoint-md",
+      "name": "Compact Markdown checkpoint",
+      "role": "checkpoint",
+      "media_type": "text/markdown",
+      "locator": "product-site.checkpoint.md",
+      "status": "accepted",
+      "version": "revision-1",
+      "produced_by_task": "task-lpc-checkpoint",
+      "derived_from": [
+        "artifact-contract-json"
+      ],
+      "satisfies": [
+        "criterion-checkpoint-generated"
+      ],
+      "integrity": null,
+      "verification": {
+        "status": "passed",
+        "verified_by": "create_checkpoint.py",
+        "method": "Deterministic checkpoint rendering from validated canonical JSON",
+        "result": "Generated successfully from revision 1 with 0 validator warnings.",
+        "evidence_refs": []
+      },
+      "sensitivity": "non-sensitive",
+      "supersedes": null,
+      "notes": "Compact continuation projection; not a complete Session Handoff.",
+      "work_item": null
+    },
+    {
+      "id": "artifact-checkpoint-html",
+      "name": "Reader-facing HTML checkpoint",
+      "role": "render",
+      "media_type": "text/html",
+      "locator": "product-site.checkpoint.html",
+      "status": "accepted",
+      "version": "revision-1",
+      "produced_by_task": "task-lpc-checkpoint",
+      "derived_from": [
+        "artifact-contract-json"
+      ],
+      "satisfies": [
+        "criterion-checkpoint-audit"
+      ],
+      "integrity": null,
+      "verification": {
+        "status": "passed",
+        "verified_by": "audit_checkpoint_html.py",
+        "method": "Bundled structural, safety, theme-control, and contrast audit",
+        "result": "Audit passed; this is a conformance aid, not accessibility certification.",
+        "evidence_refs": []
+      },
+      "sensitivity": "non-sensitive",
+      "supersedes": null,
+      "notes": "Self-contained, script-free reader projection with System, Light, and Dark themes.",
+      "work_item": null
+    },
+    {
+      "id": "artifact-site-html",
+      "name": "Verified one-page product site",
+      "role": "deliverable",
+      "media_type": "text/html",
+      "locator": "dist/index.html",
+      "status": "planned",
+      "version": "release-candidate-1",
+      "produced_by_task": "task-build-site",
+      "derived_from": [],
+      "satisfies": [
+        "deliverable-site-html",
+        "criterion-html-valid",
+        "criterion-accessibility-review"
+      ],
+      "integrity": null,
+      "verification": {
+        "status": "not-run",
+        "verified_by": null,
+        "method": "HTML validation, automated accessibility checks, and documented manual keyboard and semantic review",
+        "result": null,
+        "evidence_refs": []
+      },
+      "sensitivity": "public",
+      "supersedes": null,
+      "notes": "Planned project deliverable; it is not the checkpoint HTML.",
+      "work_item": null
+    },
+    {
+      "id": "artifact-site-validation-report",
+      "name": "Site validation and accessibility review report",
+      "role": "report",
+      "media_type": "text/markdown",
+      "locator": "reports/site-validation.md",
+      "status": "planned",
+      "version": "release-candidate-1",
+      "produced_by_task": "task-validate-site",
+      "derived_from": [
+        "artifact-site-html"
+      ],
+      "satisfies": [
+        "criterion-html-valid",
+        "criterion-accessibility-review"
+      ],
+      "integrity": null,
+      "verification": null,
+      "sensitivity": "non-sensitive",
+      "supersedes": null,
+      "notes": "Must identify tools, versions, human review steps, results, and limitations.",
+      "work_item": null
+    },
+    {
+      "id": "artifact-source-bundle",
+      "name": "Downloadable product-site source bundle",
+      "role": "deliverable",
+      "media_type": "application/zip",
+      "locator": "dist/product-site-source.zip",
+      "status": "planned",
+      "version": "release-1",
+      "produced_by_task": "task-package-source",
+      "derived_from": [
+        "artifact-site-html"
+      ],
+      "satisfies": [
+        "deliverable-source-bundle",
+        "criterion-source-bundle"
+      ],
+      "integrity": null,
+      "verification": {
+        "status": "not-run",
+        "verified_by": null,
+        "method": "Archive listing, clean extraction, secret scan, and local reproduction check",
+        "result": null,
+        "evidence_refs": []
+      },
+      "sensitivity": "public",
+      "supersedes": null,
+      "notes": "ZIP format remains subject to user acceptance.",
+      "work_item": null
+    },
+    {
+      "id": "artifact-live-site",
+      "name": "Published product site",
+      "role": "deliverable",
+      "media_type": "text/html",
+      "locator": null,
+      "status": "planned",
+      "version": "release-1",
+      "produced_by_task": "task-publish-site",
+      "derived_from": [
+        "artifact-site-html",
+        "artifact-source-bundle"
+      ],
+      "satisfies": [
+        "deliverable-publication",
+        "criterion-publication"
+      ],
+      "integrity": null,
+      "verification": {
+        "status": "not-run",
+        "verified_by": null,
+        "method": "Fresh-session production URL and bundle-download verification",
+        "result": null,
+        "evidence_refs": []
+      },
+      "sensitivity": "public",
+      "supersedes": null,
+      "notes": "Locator remains unset until the user provides or authorizes a deployment target.",
+      "work_item": null
+    },
+    {
+      "id": "artifact-release-report",
+      "name": "Post-publication release verification report",
+      "role": "report",
+      "media_type": "text/markdown",
+      "locator": "reports/release-verification.md",
+      "status": "planned",
+      "version": "release-1",
+      "produced_by_task": "task-release-verification",
+      "derived_from": [
+        "artifact-live-site",
+        "artifact-source-bundle"
+      ],
+      "satisfies": [
+        "criterion-publication"
+      ],
+      "integrity": null,
+      "verification": null,
+      "sensitivity": "non-sensitive",
+      "supersedes": null,
+      "notes": "Records public reachability, primary-flow results, download inspection, and release-byte correspondence.",
+      "work_item": null
+    }
+  ],
+  "acceptance_criteria": [
+    {
+      "id": "criterion-lpc-valid",
+      "text": "The canonical LPC 0.2 JSON passes the bundled validator with zero errors.",
+      "status": "proposed"
+    },
+    {
+      "id": "criterion-checkpoint-generated",
+      "text": "The compact Markdown checkpoint is generated deterministically from the validated canonical JSON.",
+      "status": "proposed"
+    },
+    {
+      "id": "criterion-checkpoint-audit",
+      "text": "The reader-facing checkpoint HTML passes the bundled structural, safety, theme-control, and contrast audit, with no claim of accessibility certification.",
+      "status": "proposed"
+    },
+    {
+      "id": "criterion-html-valid",
+      "text": "The release-candidate HTML has no unresolved validation errors, missing local assets, console-blocking errors, or broken primary links.",
+      "status": "proposed"
+    },
+    {
+      "id": "criterion-accessibility-review",
+      "text": "The exact release candidate passes the agreed automated accessibility checks and a documented review of keyboard operation, focus visibility, landmarks, heading order, labels, names, alternatives, motion, and contrast; limitations are disclosed.",
+      "status": "proposed"
+    },
+    {
+      "id": "criterion-source-bundle",
+      "text": "The downloadable bundle extracts cleanly, excludes secrets and transient files, contains complete editable source plus instructions and licensing notes, and reproduces the accepted page.",
+      "status": "proposed"
+    },
+    {
+      "id": "criterion-publication",
+      "text": "An authorized HTTPS production URL serves the accepted site, and a fresh-session test confirms that the source-bundle link downloads the accepted archive.",
+      "status": "proposed"
+    }
+  ],
+  "drift": {
+    "status": "aligned",
+    "checked_at_revision": 1,
+    "summary": "The checkpoint artifacts are aligned with the request. The site, bundle, and publication remain explicitly unclaimed and blocked or planned."
+  },
+  "continuation": {
+    "next_actions": [
+      "Ask the user to resolve the product brief, brand inputs, deployment target, support matrix, and source-bundle policy.",
+      "Propose a visible revision patch that answers the material unknowns and accepts the detailed accessibility and release criteria.",
+      "After acceptance, implement the page, validate the exact release candidate, package source, publish to the authorized target, and run a fresh-session release check."
+    ]
+  },
+  "history": [
+    {
+      "revision": 0,
+      "timestamp": null,
+      "actor": "model",
+      "summary": "Initial canonical draft created from the preserved request."
+    },
+    {
+      "revision": 1,
+      "timestamp": null,
+      "actor": "authorized harness",
+      "summary": "Accepted the initial application-profile contract and checkpoint delivery records while preserving material project unknowns."
+    },
+    {
+      "revision": 2,
+      "timestamp": null,
+      "actor": "user",
+      "summary": "Record detected runtime capabilities and active conformance level",
+      "base_integrity": "sha256:a501cbc8e2dd99cf779af8faf6e364a0d4464967a29009fed0643c0aebf66e7d"
+    }
+  ],
+  "runtime": {
+    "conformance_level": "LPC-E",
+    "capabilities": {
+      "code_execution": true,
+      "file_persistence": true,
+      "validator_available": true,
+      "canonical_write_authority": true
+    },
+    "notes": "Skill host with local script execution"
+  },
+  "work_items": []
+}

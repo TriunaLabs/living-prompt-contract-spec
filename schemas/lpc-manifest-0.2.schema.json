@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://triunalabs.com/schemas/lpc-manifest-0.2.schema.json",
+  "title": "LPC Builder 0.2 Bundle Manifest",
+  "description": "Manifest for a generated LPC Builder bundle: pinned versions, contract identity, and per-file SHA-256 checksums. Every file listed must exist in the bundle, and the bundle must not contain material files absent from the manifest.",
+  "type": "object",
+  "additionalProperties": true,
+  "required": ["manifest_version", "builder_version", "core_version", "profiles", "contract_id", "files"],
+  "properties": {
+    "manifest_version": {"const": "0.2"},
+    "builder_version": {"type": "string", "minLength": 1},
+    "core_version": {"type": "string", "pattern": "^lpc-core@\\d+\\.\\d+$"},
+    "profiles": {
+      "type": "array",
+      "minItems": 1,
+      "items": {"type": "string", "pattern": "^lpc/[a-z][a-z0-9-]*@\\d+\\.\\d+$"}
+    },
+    "contract_id": {"type": "string", "minLength": 1},
+    "files": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["path", "sha256"],
+        "properties": {
+          "path": {
+            "type": "string",
+            "minLength": 1,
+            "allOf": [
+              {"not": {"pattern": "^([A-Za-z]:|/|\\\\)"}, "$comment": "Bundle-relative paths only; no absolute or drive-letter paths."},
+              {"not": {"pattern": "(^|/)\\.\\.(/|$)"}, "$comment": "No parent-directory traversal."}
+            ]
+          },
+          "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+        }
+      }
+    }
+  }
+}

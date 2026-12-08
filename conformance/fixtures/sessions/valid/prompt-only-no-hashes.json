@@ -1,0 +1,19 @@
+{
+  "lpc_sessions_version": "0.2",
+  "contract_id": "demo-contract-0001",
+  "sessions": [
+    {
+      "session_id": "chatgpt-1",
+      "host": "chatgpt",
+      "started_at": "2026-08-20T11:00:00Z",
+      "ended_at": "2026-08-20T11:30:00Z",
+      "base_revision": 0,
+      "base_integrity": null,
+      "end_revision": 0,
+      "end_integrity": null,
+      "conformance_level": "LPC-P",
+      "task_ids": [],
+      "checkpoint": null
+    }
+  ]
+}

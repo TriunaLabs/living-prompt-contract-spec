@@ -1,0 +1,12 @@
+{
+  "base_revision": 2,
+  "actor": "assistant",
+  "summary": "Attempt to rewrite identity",
+  "operations": [
+    {
+      "op": "replace",
+      "path": "/contract_id",
+      "value": "hijacked"
+    }
+  ]
+}

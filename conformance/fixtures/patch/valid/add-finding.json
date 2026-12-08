@@ -1,0 +1,18 @@
+{
+  "base_revision": 2,
+  "actor": "user",
+  "summary": "Accept a reviewed finding",
+  "operations": [
+    {
+      "op": "add",
+      "path": "/findings/-",
+      "value": {
+        "id": "finding-audience",
+        "text": "The summary's audience is executive readers.",
+        "status": "candidate",
+        "confidence": "medium",
+        "evidence_refs": []
+      }
+    }
+  ]
+}

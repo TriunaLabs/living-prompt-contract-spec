@@ -1,0 +1,27 @@
+{
+  "receipt_version": "0.2",
+  "contract_id": "accessible-product-site",
+  "base_revision": 1,
+  "result_revision": 2,
+  "base_integrity": "sha256:a501cbc8e2dd99cf779af8faf6e364a0d4464967a29009fed0643c0aebf66e7d",
+  "result_integrity": "sha256:61fd6342991cd60a04bf9d3fcde8dd280504e8ed119b27a82923488eeb99a060",
+  "actor": "user",
+  "summary": "Record detected runtime capabilities and active conformance level",
+  "timestamp": null,
+  "operations": [
+    {
+      "op": "add",
+      "path": "/runtime",
+      "value": {
+        "conformance_level": "LPC-E",
+        "capabilities": {
+          "code_execution": true,
+          "file_persistence": true,
+          "validator_available": true,
+          "canonical_write_authority": true
+        },
+        "notes": "Skill host with local script execution"
+      }
+    }
+  ]
+}

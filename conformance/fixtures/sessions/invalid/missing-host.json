@@ -1,0 +1,18 @@
+{
+  "lpc_sessions_version": "0.2",
+  "contract_id": "demo-contract-0001",
+  "sessions": [
+    {
+      "session_id": "cursor-1",
+      "started_at": "2026-08-20T10:00:00Z",
+      "ended_at": null,
+      "base_revision": 2,
+      "base_integrity": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "end_revision": null,
+      "end_integrity": null,
+      "conformance_level": "LPC-E",
+      "task_ids": [],
+      "checkpoint": null
+    }
+  ]
+}

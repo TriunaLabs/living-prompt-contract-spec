@@ -1,0 +1,20 @@
+{
+  "manifest_version": "0.2",
+  "builder_version": "0.2.0",
+  "core_version": "lpc-core@0.2",
+  "profiles": [
+    "lpc/application-build@0.2",
+    "lpc/research@0.2"
+  ],
+  "contract_id": "lottery-companion-3f9c2a",
+  "files": [
+    {
+      "path": "START-HERE.md",
+      "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    {
+      "path": "lottery-companion.lpc.json",
+      "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    }
+  ]
+}

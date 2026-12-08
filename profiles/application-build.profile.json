@@ -1,0 +1,183 @@
+{
+  "profile_id": "lpc/application-build@0.2",
+  "name": "Application Build",
+  "version": "0.2",
+  "inherits": "lpc-core@0.2",
+  "description": "Software, websites, automations, integrations, and technical systems. Interview questions are curated from published standards and checklists; each field cites its source so the question bank is auditable, not folklore.",
+  "field_families": [
+    {
+      "id": "problem-users",
+      "name": "Problem and users",
+      "description": "Who the application serves and what problem it removes.",
+      "fields": [
+        {
+          "id": "target-users",
+          "prompt": "Who are the primary users, and what must they be able to accomplish?",
+          "blocking": true,
+          "impact": "Determines scope, interface, and acceptance tests. Building for an imagined user is the most common cause of rework.",
+          "source": {"reference": "GOV.UK Service Standard", "section": "Point 1: Understand users and their needs", "url": "https://www.gov.uk/service-manual/service-standard"}
+        },
+        {
+          "id": "current-alternative",
+          "prompt": "How do those users solve this problem today, and what is wrong with that?",
+          "blocking": false,
+          "impact": "The gap between the current workaround and your application defines the value proposition and the adoption risk.",
+          "source": {"reference": "GOV.UK Service Standard", "section": "Point 2: Solve a whole problem for users", "url": "https://www.gov.uk/service-manual/service-standard"}
+        }
+      ]
+    },
+    {
+      "id": "workflows-scope",
+      "name": "Workflows and MVP boundary",
+      "description": "The work the application performs and the smallest useful first release.",
+      "fields": [
+        {
+          "id": "core-workflows",
+          "prompt": "What are the two or three workflows the application must support end to end?",
+          "blocking": true,
+          "impact": "Workflows, not feature lists, determine architecture and testing. Unstated workflows surface as scope changes mid-build.",
+          "source": {"reference": "ISO/IEC/IEEE 29148 (Requirements engineering)", "section": "Stakeholder requirements specification", "url": "https://www.iso.org/standard/72089.html"}
+        },
+        {
+          "id": "mvp-boundary",
+          "prompt": "What is the smallest first deliverable that would actually be useful, and what is explicitly out of scope for it?",
+          "blocking": true,
+          "impact": "An explicit MVP boundary and non-goals list prevents silent scope growth; the contract's parking lot holds the rest.",
+          "source": {"reference": "GOV.UK Service Manual", "section": "Agile delivery: minimum viable product", "url": "https://www.gov.uk/service-manual/agile-delivery"}
+        }
+      ]
+    },
+    {
+      "id": "platform",
+      "name": "Platform and environment",
+      "fields": [
+        {
+          "id": "primary-platform",
+          "prompt": "What platform should the first release target (web, mobile web, native app, desktop, CLI), and on what devices or browsers must it work?",
+          "blocking": true,
+          "impact": "Platform constrains architecture, available APIs, and testing surface; changing it later invalidates design work.",
+          "source": {"reference": "ISO/IEC/IEEE 29148 (Requirements engineering)", "section": "System operational environment", "url": "https://www.iso.org/standard/72089.html"}
+        }
+      ]
+    },
+    {
+      "id": "data",
+      "name": "Data",
+      "fields": [
+        {
+          "id": "data-sources",
+          "prompt": "What data does the application need, where does it come from, and who owns or licenses it?",
+          "blocking": true,
+          "impact": "Data availability, licensing, and freshness drive feasibility; many projects fail on the data source, not the code.",
+          "source": {"reference": "GOV.UK Service Standard", "section": "Point 10: Define what success looks like and publish performance data", "url": "https://www.gov.uk/service-manual/service-standard"}
+        },
+        {
+          "id": "personal-data",
+          "prompt": "Will the application store or process personal data, and if so, what is the minimum it actually needs?",
+          "blocking": false,
+          "impact": "Data minimization decided at design time is cheap; retrofitted privacy is expensive and often incomplete.",
+          "source": {"reference": "GDPR", "section": "Article 5(1)(c): data minimisation", "url": "https://eur-lex.europa.eu/eli/reg/2016/679/oj"}
+        }
+      ]
+    },
+    {
+      "id": "accounts-integrations",
+      "name": "Accounts and integrations",
+      "fields": [
+        {
+          "id": "account-model",
+          "prompt": "Should the first release save state locally, require accounts, or avoid persistence entirely?",
+          "blocking": false,
+          "impact": "Accounts multiply security, privacy, and support obligations; local-only or no persistence is often the right MVP answer.",
+          "source": {"reference": "OWASP ASVS", "section": "V2: Authentication (cost of getting it wrong)", "url": "https://owasp.org/www-project-application-security-verification-standard/"}
+        },
+        {
+          "id": "external-dependencies",
+          "prompt": "What external services, APIs, or systems must this integrate with, and what happens when they are unavailable?",
+          "blocking": false,
+          "impact": "Every dependency imports its failure modes, rate limits, and terms; unplanned dependencies surface as production incidents.",
+          "source": {"reference": "Google SRE Book", "section": "Production readiness: dependencies and failure modes", "url": "https://sre.google/sre-book/table-of-contents/"}
+        }
+      ]
+    },
+    {
+      "id": "security-privacy",
+      "name": "Security and privacy",
+      "fields": [
+        {
+          "id": "security-constraints",
+          "prompt": "Are there security, privacy, or compliance constraints: sensitive data classes, regulated domains, organizational policies?",
+          "blocking": true,
+          "impact": "Late security requirements force rework; verification requirements should be selected before the architecture hardens.",
+          "source": {"reference": "OWASP ASVS", "section": "V1: Architecture, design and threat modeling", "url": "https://owasp.org/www-project-application-security-verification-standard/"}
+        }
+      ]
+    },
+    {
+      "id": "quality-attributes",
+      "name": "Quality attributes",
+      "fields": [
+        {
+          "id": "critical-qualities",
+          "prompt": "Which quality attributes actually matter for this application: performance targets, reliability, capacity, offline behavior, and which explicitly do not?",
+          "blocking": false,
+          "impact": "Unstated non-functional requirements default to whatever the implementation happens to do; naming the two or three that matter focuses effort.",
+          "source": {"reference": "ISO/IEC 25010 (SQuaRE)", "section": "Product quality model", "url": "https://www.iso.org/standard/78176.html"}
+        }
+      ]
+    },
+    {
+      "id": "accessibility",
+      "name": "Accessibility",
+      "fields": [
+        {
+          "id": "accessibility-target",
+          "prompt": "What accessibility target applies (for example WCAG 2.2 AA), and are there known assistive-technology or localization needs?",
+          "blocking": false,
+          "impact": "Accessibility retrofits cost multiples of building it in; a named conformance target makes it testable.",
+          "source": {"reference": "W3C WCAG 2.2", "section": "Conformance levels", "url": "https://www.w3.org/TR/WCAG22/"}
+        }
+      ]
+    },
+    {
+      "id": "operations",
+      "name": "Operations and deployment",
+      "fields": [
+        {
+          "id": "hosting-operations",
+          "prompt": "Where will this run (hosting, environments), and who operates it after launch: updates, monitoring, incident response?",
+          "blocking": false,
+          "impact": "An application without an operator decays; naming the deployment target early also constrains the architecture usefully.",
+          "source": {"reference": "Google SRE Book", "section": "Launch coordination checklist", "url": "https://sre.google/sre-book/table-of-contents/"}
+        }
+      ]
+    },
+    {
+      "id": "acceptance",
+      "name": "Acceptance and success",
+      "fields": [
+        {
+          "id": "acceptance-tests",
+          "prompt": "How will we know each deliverable is done: what checks, tests, or review must it pass, and who verifies?",
+          "blocking": true,
+          "impact": "The contract requires completed tasks to carry a measure, result, and verifier; deciding them up front makes completion claims checkable.",
+          "source": {"reference": "ISO/IEC/IEEE 29148 (Requirements engineering)", "section": "Requirements verification", "url": "https://www.iso.org/standard/72089.html"}
+        },
+        {
+          "id": "success-metric",
+          "prompt": "Beyond shipping, what observable outcome would make this project a success?",
+          "blocking": false,
+          "impact": "Separates delivered artifacts from achieved outcomes: the contract tracks outcome status independently of task closure.",
+          "source": {"reference": "GOV.UK Service Standard", "section": "Point 10: Define what success looks like and publish performance data", "url": "https://www.gov.uk/service-manual/service-standard"}
+        }
+      ]
+    }
+  ],
+  "signals": {
+    "exact_phrases": ["build an app", "build a website", "build a site", "web app"],
+    "strong_keywords": ["build", "app", "website", "site", "api", "automation", "software", "tool", "dashboard", "database"],
+    "related_keywords": ["deploy", "login", "users", "mobile", "frontend", "backend"],
+    "conflicting_signals": ["write an article", "research question"]
+  },
+  "notes": "Sources are cited for provenance and auditability; citation does not imply endorsement by the referenced organizations. The Volere Requirements Specification Template informed the family structure but is copyrighted and is not reproduced."
+}

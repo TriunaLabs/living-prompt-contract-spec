@@ -1,0 +1,335 @@
+{
+  "lpc_version": "0.4",
+  "contract_id": "build-an-internal-supplier-certificate-t-206b73",
+  "revision": 0,
+  "status": "draft",
+  "title": "Build an internal supplier certificate tracker.",
+  "original_request": "Build an internal supplier certificate tracker.",
+  "profile": {
+    "primary": "application",
+    "extensions": []
+  },
+  "authority": {
+    "owner": "user",
+    "model_may_propose": true,
+    "approval_required_for": [
+      "objective",
+      "deliverables",
+      "constraints",
+      "acceptance_criteria",
+      "authority",
+      "accepted_decisions",
+      "project_state"
+    ]
+  },
+  "objective": {
+    "statement": "",
+    "deliverables": [],
+    "success_criteria": []
+  },
+  "project_state": {
+    "phase": "discovery",
+    "readiness": "not-evaluated",
+    "outcome_status": "unmeasured",
+    "summary": null
+  },
+  "runtime": {
+    "conformance_level": null,
+    "capabilities": {
+      "code_execution": null,
+      "file_persistence": null,
+      "validator_available": null,
+      "canonical_write_authority": null
+    },
+    "notes": null
+  },
+  "constraints": [
+    {
+      "id": "con-invariants-locked",
+      "text": "Technical invariants, once accepted, are locked and change only by explicit override."
+    }
+  ],
+  "requirements": [],
+  "assumptions": [],
+  "unknowns": [
+    {
+      "id": "unknown-problem-and-users",
+      "question": "Who are the primary users, and what must they be able to accomplish?",
+      "impact": "Determines scope, interface, and acceptance tests.",
+      "priority": "high",
+      "status": "open",
+      "family": "Problem and users",
+      "source": {
+        "reference": "GOV.UK Service Standard",
+        "section": "Point 1: Understand users and their needs",
+        "url": "https://www.gov.uk/service-manual/service-standard"
+      }
+    },
+    {
+      "id": "unknown-workflows",
+      "question": "What are the two or three workflows the application must support end to end?",
+      "impact": "Workflows, not feature lists, determine architecture and testing.",
+      "priority": "high",
+      "status": "open",
+      "family": "Workflows",
+      "source": {
+        "reference": "ISO/IEC/IEEE 29148",
+        "section": "Stakeholder requirements"
+      }
+    },
+    {
+      "id": "unknown-mvp-boundary",
+      "question": "What is the smallest first deliverable that would actually be useful, and what is explicitly out of scope for it?",
+      "impact": "An explicit boundary and non-goals list prevents silent scope growth.",
+      "priority": "high",
+      "status": "open",
+      "family": "MVP boundary",
+      "source": {
+        "reference": "GOV.UK Service Manual",
+        "section": "Agile delivery: minimum viable product"
+      }
+    },
+    {
+      "id": "unknown-platform",
+      "question": "What platform should the first release target?",
+      "impact": "Platform constrains architecture, APIs, and testing surface.",
+      "priority": "high",
+      "status": "open",
+      "family": "Platform",
+      "source": {
+        "reference": "ISO/IEC/IEEE 29148",
+        "section": "Operational environment"
+      },
+      "input": {
+        "type": "choice",
+        "allow_other": true,
+        "options": [
+          {
+            "value": "Web application (desktop browsers first)"
+          },
+          {
+            "value": "Mobile web (responsive, phone-first)"
+          },
+          {
+            "value": "Native mobile app (iOS/Android)"
+          },
+          {
+            "value": "Desktop application"
+          },
+          {
+            "value": "Command-line tool or API"
+          }
+        ]
+      }
+    },
+    {
+      "id": "unknown-data",
+      "question": "What data does the application need, where does it come from, and who owns or licenses it?",
+      "impact": "Many projects fail on the data source, not the code.",
+      "priority": "medium",
+      "status": "open",
+      "family": "Data",
+      "source": {
+        "reference": "GOV.UK Service Standard",
+        "section": "Point 10: Define what success looks like"
+      }
+    },
+    {
+      "id": "unknown-accounts-and-integrations",
+      "question": "How should the first release handle user state?",
+      "impact": "Accounts and dependencies multiply security, privacy, and failure obligations.",
+      "priority": "medium",
+      "status": "open",
+      "family": "Accounts and integrations",
+      "source": {
+        "reference": "OWASP ASVS",
+        "section": "V2: Authentication"
+      },
+      "input": {
+        "type": "choice",
+        "allow_other": true,
+        "options": [
+          {
+            "value": "Local-only (browser/device storage, no accounts)",
+            "hint": "simplest and most private"
+          },
+          {
+            "value": "Accounts required",
+            "hint": "adds auth, security, and support obligations"
+          },
+          {
+            "value": "No persistence at all",
+            "hint": "stateless each visit"
+          }
+        ]
+      }
+    },
+    {
+      "id": "unknown-security-and-privacy",
+      "question": "Are there security, privacy, or compliance constraints: sensitive data classes, regulated domains, organizational policies?",
+      "impact": "Late security requirements force rework.",
+      "priority": "medium",
+      "status": "open",
+      "family": "Security and privacy",
+      "source": {
+        "reference": "OWASP ASVS",
+        "section": "V1: Architecture and threat modeling"
+      }
+    },
+    {
+      "id": "unknown-quality-attributes",
+      "question": "Which quality attributes actually matter for this application?",
+      "impact": "Unstated non-functional requirements default to whatever the code happens to do.",
+      "priority": "low",
+      "status": "open",
+      "family": "Quality attributes",
+      "source": {
+        "reference": "ISO/IEC 25010",
+        "section": "Product quality model"
+      },
+      "input": {
+        "type": "multichoice",
+        "allow_other": true,
+        "options": [
+          {
+            "value": "Fast page/interaction performance"
+          },
+          {
+            "value": "High reliability / uptime"
+          },
+          {
+            "value": "Large-scale capacity"
+          },
+          {
+            "value": "Offline capability"
+          },
+          {
+            "value": "Low operating cost"
+          }
+        ]
+      }
+    },
+    {
+      "id": "unknown-accessibility",
+      "question": "What accessibility target applies?",
+      "impact": "Accessibility retrofits cost multiples of building it in.",
+      "priority": "low",
+      "status": "open",
+      "family": "Accessibility",
+      "source": {
+        "reference": "W3C WCAG 2.2",
+        "section": "Conformance levels"
+      },
+      "input": {
+        "type": "choice",
+        "allow_other": true,
+        "options": [
+          {
+            "value": "WCAG 2.2 AA (recommended baseline)"
+          },
+          {
+            "value": "WCAG 2.2 AAA where feasible"
+          },
+          {
+            "value": "No formal target for the first release"
+          }
+        ]
+      }
+    },
+    {
+      "id": "unknown-acceptance",
+      "question": "How will we know each deliverable is done: what checks must it pass, and who verifies?",
+      "impact": "Completed tasks require a measure, result, and verifier; deciding them up front makes completion claims checkable.",
+      "priority": "medium",
+      "status": "open",
+      "family": "Acceptance",
+      "source": {
+        "reference": "ISO/IEC/IEEE 29148",
+        "section": "Requirements verification"
+      }
+    },
+    {
+      "id": "unknown-invariants",
+      "question": "Which technical rules must never be violated (naming conventions, schema keys, API shape, framework choices)?",
+      "impact": "These are the rules the model mixes up in hour three; lock them once accepted.",
+      "priority": "high",
+      "family": "Invariants",
+      "status": "open"
+    }
+  ],
+  "findings": [],
+  "decisions": [],
+  "corrections": [],
+  "tasks": [],
+  "evidence": [],
+  "artifacts": [],
+  "acceptance_criteria": [
+    {
+      "id": "ac-workflows-named",
+      "text": "The two or three end-to-end workflows are written down and accepted.",
+      "status": "proposed",
+      "locked": false
+    },
+    {
+      "id": "ac-boundary-named",
+      "text": "The first deliverable and its explicit non-goals are written down and accepted.",
+      "status": "proposed",
+      "locked": false
+    },
+    {
+      "id": "ac-runs-end-to-end",
+      "text": "A named artifact exists that a person can run through one full workflow.",
+      "status": "proposed",
+      "locked": false
+    },
+    {
+      "id": "ac-verified-by-someone",
+      "text": "That artifact carries a recorded verification naming who checked it and how.",
+      "status": "proposed",
+      "locked": false
+    }
+  ],
+  "work_items": [
+    {
+      "id": "wi-shape",
+      "title": "Agree the shape",
+      "done_when": [
+        "ac-workflows-named",
+        "ac-boundary-named"
+      ],
+      "status": "planned",
+      "locked": false
+    },
+    {
+      "id": "wi-build",
+      "title": "Build the first deliverable",
+      "done_when": [
+        "ac-runs-end-to-end"
+      ],
+      "status": "planned",
+      "locked": false
+    },
+    {
+      "id": "wi-prove",
+      "title": "Prove it works",
+      "done_when": [
+        "ac-verified-by-someone"
+      ],
+      "status": "planned",
+      "locked": false
+    }
+  ],
+  "continuation": {
+    "next_actions": [
+      "Ask up to 3 highest-value open questions"
+    ]
+  },
+  "history": [
+    {
+      "revision": 0,
+      "timestamp": null,
+      "actor": "builder",
+      "summary": "Initial draft created by PromptCharter"
+    }
+  ]
+}

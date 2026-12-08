@@ -1,0 +1,149 @@
+{
+  "lpc_version": "0.5",
+  "contract_id": "fictional-library-calendar",
+  "revision": 1,
+  "status": "active",
+  "title": "Library calendar export",
+  "original_request": "Prepare a printable calendar for our fictional library. Include every event on the selected date.",
+  "profile": {
+    "primary": "general",
+    "extensions": []
+  },
+  "authority": {
+    "owner": "user",
+    "model_may_propose": true,
+    "approval_required_for": [
+      "objective",
+      "constraints",
+      "acceptance_criteria",
+      "authority",
+      "project_state"
+    ]
+  },
+  "objective": {
+    "statement": "Export all scheduled events for the selected date in a printable list.",
+    "deliverables": [],
+    "success_criteria": [
+      "The printed list matches the test calendar for the selected date."
+    ]
+  },
+  "project_state": {
+    "phase": "discovery",
+    "readiness": "not-evaluated",
+    "outcome_status": "unmeasured",
+    "summary": null
+  },
+  "constraints": [],
+  "requirements": [],
+  "assumptions": [],
+  "unknowns": [],
+  "findings": [],
+  "decisions": [],
+  "corrections": [
+    {
+      "id": "corr-evening-event",
+      "mistake": "The first preview was described as containing all three scheduled events.",
+      "correction": "The preview lists two events. The evening reading is missing.",
+      "impact": "A reader relying on the printout would miss the evening reading.",
+      "detected_by": "user",
+      "status": "accepted",
+      "pushback": {
+        "claim_type": "fact",
+        "cause": "unverified-assumption",
+        "assertions_before_correction": 1,
+        "prevailing_party": "user",
+        "resisted": false,
+        "turns_to_resolution": 1,
+        "detectable_by_model": true,
+        "cost_before_correction": "One incomplete print preview."
+      }
+    }
+  ],
+  "tasks": [],
+  "evidence": [],
+  "artifacts": [
+    {
+      "id": "artifact-calendar",
+      "name": "Three-event test calendar",
+      "role": "dataset",
+      "media_type": "application/json",
+      "locator": "sample/calendar.json",
+      "status": "active",
+      "persistence": {
+        "class": "durable",
+        "rationale": "The example project keeps this input with its replay tests."
+      },
+      "version": "1",
+      "produced_by_task": null,
+      "derived_from": [],
+      "satisfies": [],
+      "integrity": null,
+      "verification": null,
+      "sensitivity": "non-sensitive",
+      "supersedes": null,
+      "notes": "Fictional input to the planned replay."
+    }
+  ],
+  "acceptance_criteria": [
+    {
+      "id": "criterion-evening",
+      "text": "The printed list includes all three test events, including the 19:00 reading.",
+      "status": "accepted"
+    }
+  ],
+  "continuation": {
+    "next_actions": [
+      "Replay the export against a calendar with an evening event and record the result."
+    ],
+    "in_flight": [
+      {
+        "id": "check-evening-event",
+        "text": "Check the revised date boundary against the three-event calendar.",
+        "state": "started",
+        "resumption_note": "The corrected boundary has been agreed. The replay is pending."
+      }
+    ],
+    "checkpoint_policy": {
+      "on": [
+        "session-end"
+      ],
+      "block_on_stale": false,
+      "context_threshold": 0.85
+    }
+  },
+  "history": [
+    {
+      "revision": 0,
+      "proposed_by": "assistant",
+      "accepted_by": "user",
+      "applied_by": "manual",
+      "summary": "Agreed on the daily printout for a fictional library."
+    },
+    {
+      "revision": 1,
+      "proposed_by": "assistant",
+      "accepted_by": "user",
+      "applied_by": "manual",
+      "summary": "Recorded the missing evening event and accepted the proposed fix. Verification is pending."
+    }
+  ],
+  "work_items": [],
+  "faults": [
+    {
+      "id": "fault-cutoff",
+      "class": "EXPORT-CUTOFF",
+      "cause": "scope-error",
+      "attempted": "Export all events on the selected date.",
+      "observed": "The exporter stopped at 18:00 and omitted the 19:00 reading.",
+      "detected_by": "user",
+      "occurrences": 1,
+      "remediation": {
+        "kind": "code",
+        "statement": "Use the following midnight as the exclusive end of the selected date.",
+        "status": "accepted",
+        "verified": true,
+        "verified_window": null
+      }
+    }
+  ]
+}

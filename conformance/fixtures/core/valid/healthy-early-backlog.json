@@ -1,0 +1,108 @@
+{
+  "lpc_version": "0.4",
+  "contract_id": "fixture-healthy-early-backlog",
+  "revision": 0,
+  "status": "active",
+  "title": "Healthy early backlog",
+  "original_request": "Help me work out what we should even be building here.",
+  "profile": {
+    "primary": "general",
+    "extensions": []
+  },
+  "authority": {
+    "owner": "user",
+    "model_may_propose": true,
+    "approval_required_for": [
+      "objective",
+      "deliverables",
+      "constraints",
+      "acceptance_criteria",
+      "authority",
+      "accepted_decisions",
+      "project_state"
+    ]
+  },
+  "objective": {
+    "statement": "Establish what the deliverable is before committing to build it.",
+    "deliverables": [],
+    "success_criteria": []
+  },
+  "project_state": {
+    "phase": "discovery",
+    "readiness": "not-evaluated",
+    "outcome_status": "unmeasured",
+    "summary": null
+  },
+  "runtime": {
+    "conformance_level": null,
+    "capabilities": {
+      "code_execution": null,
+      "file_persistence": null,
+      "validator_available": null,
+      "canonical_write_authority": null
+    },
+    "notes": null
+  },
+  "constraints": [],
+  "requirements": [],
+  "assumptions": [],
+  "unknowns": [
+    {
+      "id": "unknown-open-1",
+      "question": "Who is this for, and what do they do today instead?",
+      "family": "Problem and users",
+      "priority": "high",
+      "impact": "Everything downstream is judged against this.",
+      "status": "open",
+      "answer": null
+    },
+    {
+      "id": "unknown-open-2",
+      "question": "What must be true for this to have been worth building?",
+      "family": "Success",
+      "priority": "high",
+      "impact": "Separates activity from outcome.",
+      "status": "open",
+      "answer": null
+    },
+    {
+      "id": "unknown-open-3",
+      "question": "What is explicitly out of scope for the first release?",
+      "family": "MVP boundary",
+      "priority": "high",
+      "impact": "Unbounded scope is the classic long-session failure.",
+      "status": "open",
+      "answer": null
+    },
+    {
+      "id": "unknown-open-4",
+      "question": "Which constraints are fixed and which are preferences?",
+      "family": "Constraints",
+      "priority": "high",
+      "impact": "Fixed constraints must be locked once accepted.",
+      "status": "open",
+      "answer": null
+    }
+  ],
+  "findings": [],
+  "decisions": [],
+  "corrections": [],
+  "tasks": [],
+  "evidence": [],
+  "artifacts": [],
+  "acceptance_criteria": [],
+  "continuation": {
+    "next_actions": [
+      "Answer the four open questions before planning any work"
+    ]
+  },
+  "history": [
+    {
+      "revision": 0,
+      "timestamp": null,
+      "actor": "user",
+      "summary": "Initial draft created"
+    }
+  ],
+  "work_items": []
+}
